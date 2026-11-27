@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del Bebé - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background-color: #f6fbfe;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: #334155;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar Header (Idéntico a index.html) */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #3498db;
+    }
+
+    .brand-text h1 span {
+      color: #ff5376;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: #718096;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a5568;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2b73b6;
+    }
+
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #2b73b6;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: #e6f3fb;
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: background 0.2s;
+    }
+
+    .btn-volver:hover {
+      background: #d0e8f8;
+    }
+
+    /* Contenedor del Formulario */
+    .form-wrapper {
+      max-width: 720px;
+      width: 100%;
+      margin: 20px auto 40px auto;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: 0 10px 30px rgba(49, 130, 206, 0.08);
+      border: 2px solid #ebf8ff;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .form-badge {
+      display: inline-block;
+      background-color: #fde8ed;
+      color: #ff5376;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #3182ce;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .form-header h2 span {
+      color: #ff5376;
+    }
+
+    .form-header p {
+      color: #718096;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Grid de campos */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #2d3748;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background-color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1a202c;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #63c2be;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(99, 194, 190, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Botones de acción */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px dashed #edf2f7;
+    }
+
+    .btn-limpiar {
+      background: #edf2f7;
+      color: #4a5568;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-limpiar:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-guardar {
+      background-color: #ff5376;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-guardar:hover {
+      background-color: #e04465;
+      transform: translateY(-2px);
+    }
+
+    /* Tarjeta de Resumen / Confirmación */
+    .resumen-bebe {
+      display: none;
+      margin-top: 24px;
+      background-color: #e6f7f5;
+      border: 2px solid #b2f5ea;
+      border-radius: 20px;
+      padding: 20px 24px;
+      color: #234e52;
+    }
+
+    .resumen-bebe.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .resumen-bebe h3 {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #2c7a7b;
+    }
+
+    .resumen-datos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .resumen-datos p span {
+      font-weight: 800;
+    }
+
+    .resumen-links {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .resumen-links a {
+      background: #2c7a7b;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Adaptabilidad Móvil */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .form-wrapper {
+        padding: 24px 20px;
+      }
+      .form-grid, .resumen-datos {
+        grid-template-columns: 1fr;
+      }
+      .form-actions {
+        flex-direction: column-reverse;
+      }
+      .btn-limpiar, .btn-guardar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navegación -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <a href="index.html" class="btn-volver">&larr; Volver</a>
+    </header>
+
+    <!-- Sección del Formulario -->
+    <main>
+      <div class="form-wrapper">
+        <div class="form-header">
+          <span class="form-badge">Ficha Médica Rápida</span>
+          <h2>Datos de <span>tu bebé</span></h2>
+          <p>Completa esta información para personalizar las recomendaciones y tener sus datos a mano en caso de emergencia.</p>
+        </div>
+
+        <form id="formBebe">
+          <div class="form-grid">
+            <!-- Nombre del bebé -->
+            <div class="form-group">
+              <label for="nombre">Nombre del bebé *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Mateo" required>
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="form-group">
+              <label for="fechaNacimiento">Fecha de nacimiento *</label>
+              <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+            </div>
+
+            <!-- Sexo -->
+            <div class="form-group">
+              <label for="sexo">Sexo</label>
+              <select id="sexo" name="sexo">
+                <option value="No especificado">Seleccionar...</option>
+                <option value="Niño">Niño</option>
+                <option value="Niña">Niña</option>
+              </select>
+            </div>
+
+            <!-- Grupo sanguíneo -->
+            <div class="form-group">
+              <label for="tipoSangre">Grupo sanguíneo</label>
+              <select id="tipoSangre" name="tipoSangre">
+                <option value="Desconocido">No lo sé aún</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <!-- Peso aproximado -->
+            <div class="form-group">
+              <label for="peso">Peso aproximado (kg)</label>
+              <input type="number" id="peso" name="peso" step="0.1" min="0.5" max="40" placeholder="Ej. 8.5">
+            </div>
+
+            <!-- Teléfono de emergencia / Pediatra -->
+            <div class="form-group">
+              <label for="telefonoEmergencia">Teléfono pediatra / Emergencia *</label>
+              <input type="tel" id="telefonoEmergencia" name="telefonoEmergencia" placeholder="Ej. +57 300 123 4567" required>
+            </div>
+
+            <!-- Alergias o condiciones médicas -->
+            <div class="form-group full-width">
+              <label for="alergias">Alergias, medicamentos o condiciones importantes</label>
+              <textarea id="alergias" name="alergias" placeholder="Ej. Alergia a la proteína de la leche, asma, o escribe 'Ninguna'..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-limpiar" id="btnLimpiar">Limpiar datos</button>
+            <button type="submit" class="btn-guardar">Guardar información ✓</button>
+          </div>
+        </form>
+
+        <!-- Caja de confirmación con los datos guardados -->
+        <div class="resumen-bebe" id="resumenBebe" role="status">
+          <h3>¡Perfil guardado correctamente!</h3>
+          <div class="resumen-datos" id="resumenContenido"></div>
+          <div class="resumen-links">
+            <a href="kit.html">Ir a Mi kit &rarr;</a>
+            <a href="sintomas.html">Revisar Síntomas &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('formBebe');
+    const btnLimpiar = document.getElementById('btnLimpiar');
+    const resumenBox = document.getElementById('resumenBebe');
+    const resumenContenido = document.getElementById('resumenContenido');
+
+    // Función para calcular edad en meses o años
+    function calcularEdad(fechaNac) {
+      if (!fechaNac) return 'No registrada';
+      const hoy = new Date();
+      const nacimiento = new Date(fechaNac);
+      let meses = (hoy.getFullYear() - nacimiento.getFullYear()) * 12;
+      meses -= nacimiento.getMonth();
+      meses += hoy.getMonth();
+      if (meses < 0) return 'Recién nacido';
+      if (meses < 24) return `${meses} ${meses === 1 ? 'mes' : 'meses'}`;
+      const anios = Math.floor(meses / 12);
+      return `${anios} ${anios === 1 ? 'año' : 'años'}`;
+    }
+
+    // Mostrar datos en la tarjeta de confirmación
+    function mostrarResumen(datos) {
+      const edadTexto = calcularEdad(datos.fechaNacimiento);
+      resumenContenido.innerHTML = `
+        <p><span>Bebé:</span> ${datos.nombre}</p>
+        <p><span>Edad:</span> ${edadTexto}</p>
+        <p><span>Grupo sanguíneo:</span> ${datos.tipoSangre}</p>
+        <p><span>Peso:</span> ${datos.peso ? datos.peso + ' kg' : 'No registrado'}</p>
+        <p><span>Contacto rápido:</span> ${datos.telefonoEmergencia}</p>
+        <p><span>Alergias / Notas:</span> ${datos.alergias || 'Ninguna'}</p>
+      `;
+      resumenBox.classList.add('visible');
+    }
+
+    // Cargar datos previos si ya existen en el navegador
+    window.addEventListener('DOMContentLoaded', () => {
+      const datosGuardados = localStorage.getItem('babySOS_perfil');
+      if (datosGuardados) {
+        const datos = JSON.parse(datosGuardados);
+        document.getElementById('nombre').value = datos.nombre || '';
+        document.getElementById('fechaNacimiento').value = datos.fechaNacimiento || '';
+        document.getElementById('sexo').value = datos.sexo || 'No especificado';
+        document.getElementById('tipoSangre').value = datos.tipoSangre || 'Desconocido';
+        document.getElementById('peso').value = datos.peso || '';
+        document.getElementById('telefonoEmergencia').value = datos.telefonoEmergencia || '';
+        document.getElementById('alergias').value = datos.alergias || '';
+        mostrarResumen(datos);
+      }
+    });
+
+    // Guardar formulario
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const perfilBebe = {
+        nombre: document.getElementById('nombre').value.trim(),
+        fechaNacimiento: document.getElementById('fechaNacimiento').value,
+        sexo: document.getElementById('sexo').value,
+        tipoSangre: document.getElementById('tipoSangre').value,
+        peso: document.getElementById('peso').value,
+        telefonoEmergencia: document.getElementById('telefonoEmergencia').value.trim(),
+        alergias: document.getElementById('alergias').value.trim()
+      };
+
+      localStorage.setItem('babySOS_perfil', JSON.stringify(perfilBebe));
+      mostrarResumen(perfilBebe);
+    });
+
+    // Limpiar formulario y almacenamiento
+    btnLimpiar.addEventListener('click', () => {
+      form.reset();
+      localStorage.removeItem('babySOS_perfil');
+      resumenBox.classList.remove('visible');
+    });
+  </script>
+
+</body>
+</html>

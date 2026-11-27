@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Síntomas - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  GUÍA DE EDICIÓN  (sintomas.html)                                ║
+  ║                                                                  ║
+  ║  🟢 EDITABLE     Cambia textos, imágenes y enlaces con           ║
+  ║                  tranquilidad.                                   ║
+  ║  🟡 CON CUIDADO  Puedes cambiar valores (colores, tamaños) pero  ║
+  ║                  no borres nombres de clases ni etiquetas.       ║
+  ║  🔴 NO TOCAR     Estructura y JavaScript. Si lo cambias, la      ║
+  ║                  página puede dejar de funcionar.                ║
+  ║                                                                  ║
+  ║  IMÁGENES: crea una carpeta "img" junto a este archivo.          ║
+  ║  Ejemplo: img/sintomas/fiebre.png. Si la imagen no existe, la    ║
+  ║  página muestra un emoji en su lugar (no se ve rota).            ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <style>
+    /* ================================================================
+       🟢 COLORES DE LA PÁGINA — cambia aquí los colores principales
+       ================================================================ */
+    :root {
+      --azul: #3182ce;          /* títulos y botones activos */
+      --azul-logo: #3498db;     /* "Baby" en el logo */
+      --rosa: #ff5376;          /* acento: "SOS", botones de llamada */
+      --verde-menu: #63c2be;    /* subrayado del menú activo */
+      --texto: #334155;
+      --texto-suave: #718096;
+
+      /* Colores pastel de las tarjetas */
+      --c-teal: #e6f7f5;
+      --c-rosa: #fde8ed;
+      --c-naranja: #fff5e6;
+      --c-rojo: #ffebeb;
+      --c-morado: #f0eafc;
+      --c-azul: #e8f1fb;
+    }
+
+    /* ================================================================
+       🟡 ESTILOS BASE — puedes ajustar tamaños y espacios
+       ================================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; width: 100%; flex: 1; }
+
+    /* ---------- Barra de navegación ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--azul-logo); }
+    .brand-text h1 span { color: var(--rosa); }
+    .brand-text p { font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid var(--verde-menu); padding-bottom: 4px; }
+
+    .icon-btn { background: none; border: none; cursor: pointer; color: #4a5568; display: flex; align-items: center; justify-content: center; }
+    .menu-btn { display: none; }
+
+    /* ---------- Encabezado de la página ---------- */
+    .page-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin: 24px 0 28px; }
+    .page-title { font-size: 3rem; font-weight: 900; line-height: 1.1; color: var(--azul); margin-bottom: 10px; }
+    .page-title span { color: var(--rosa); }
+    .page-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; max-width: 560px; }
+
+    .alarm-box {
+      background: #fff; border: 2px solid #ffd6de; border-radius: 24px;
+      padding: 18px 24px; text-align: center; max-width: 280px;
+      box-shadow: 0 6px 15px rgba(255, 83, 118, 0.1);
+    }
+    .alarm-box p { font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); margin-bottom: 10px; line-height: 1.35; }
+    .btn-alarma {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--rosa); color: #fff; font-size: 1rem; font-weight: 900;
+      padding: 10px 26px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-alarma:hover { background-color: #e04465; transform: translateY(-2px); }
+
+    /* ---------- Buscador ---------- */
+    .buscador { position: relative; margin-bottom: 22px; max-width: 420px; }
+    .buscador input {
+      width: 100%; padding: 12px 18px 12px 46px; font-size: 1rem; font-weight: 700;
+      border: 2px solid #d9e8f2; border-radius: 50px; background: #fff; color: var(--texto); outline: none;
+    }
+    .buscador input:focus { border-color: var(--verde-menu); }
+    .buscador svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); }
+
+    /* ---------- Tarjetas de síntomas ---------- */
+    .grid-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+
+    .tarjeta { border-radius: 20px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .tarjeta:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transform: translateY(-3px); }
+    .tarjeta[hidden] { display: none; }
+
+    /* Clases de color (usan las variables de arriba) */
+    .c-teal { background: var(--c-teal); }
+    .c-rosa { background: var(--c-rosa); }
+    .c-naranja { background: var(--c-naranja); }
+    .c-rojo { background: var(--c-rojo); }
+    .c-morado { background: var(--c-morado); }
+    .c-azul { background: var(--c-azul); }
+
+    summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 18px; }
+    summary::-webkit-details-marker { display: none; }
+
+    /* Ícono / imagen pequeña de la tarjeta */
+    .icono {
+      position: relative; width: 56px; height: 56px; border-radius: 16px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.75);
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+    }
+    .icono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .titulo { font-size: 1.1rem; font-weight: 800; color: #1a202c; margin-bottom: 4px; }
+    .resumen { font-size: 0.8rem; color: var(--texto-suave); font-weight: 600; line-height: 1.3; }
+
+    .flecha { transition: transform 0.25s; color: #4a5568; }
+    details[open] .flecha { transform: rotate(180deg); }
+
+    .detalle { padding: 4px 20px 22px; }
+    .detalle h4 { font-size: 0.95rem; font-weight: 900; margin: 14px 0 8px; color: #2b6cb0; }
+    .detalle h4.evitar-t { color: #c53030; }
+    .detalle ol, .detalle ul { padding-left: 20px; }
+    .detalle li { font-size: 0.9rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; color: #2d3748; }
+    .detalle ul.evitar { list-style: none; padding-left: 0; }
+    .detalle ul.evitar li { padding-left: 24px; position: relative; }
+    .detalle ul.evitar li::before { content: "✕"; position: absolute; left: 0; color: #e53e3e; font-weight: 900; }
+
+    /* Foto grande dentro de la tarjeta (se oculta sola si no hay imagen) */
+    .foto { margin: 8px 0 4px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.6); }
+    .foto img { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+
+    .alerta {
+      margin-top: 14px; background: #fff; border-left: 5px solid var(--rosa);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700; color: #2d3748; line-height: 1.4;
+    }
+    .alerta strong { color: #e53e3e; }
+
+    .sin-resultados { display: none; text-align: center; margin-top: 20px; font-weight: 700; color: var(--texto-suave); }
+
+    .aviso { margin-top: 32px; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); line-height: 1.5; }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    /* ---------- Adaptación a celular y tablet ---------- */
+    @media (max-width: 1000px) { .grid-tarjetas { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+      .page-head { grid-template-columns: 1fr; text-align: center; }
+      .page-subtitle { margin: 0 auto; }
+      .alarm-box { margin: 0 auto; }
+      .buscador { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-tarjetas { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.3rem; }
+      .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ============================================================
+         🟢 BARRA DE NAVEGACIÓN
+         Puedes cambiar los textos y las rutas (href) de los enlaces.
+         Debe ser igual en todas las páginas.
+         ============================================================ -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html" class="active">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <!-- 🔴 NO TOCAR: botón del menú en celular -->
+      <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           🟢 ENCABEZADO DE LA PÁGINA
+           Cambia el título, el subtítulo y el texto del recuadro rosa.
+           ============================================================ -->
+      <section class="page-head">
+        <div>
+          <h2 class="page-title">Síntomas: <span>¿qué le pasa a mi bebé?</span></h2>
+          <p class="page-subtitle">
+            Toca un síntoma para aprender a identificarlo, qué puedes hacer en casa y cuándo debes consultar.
+          </p>
+        </div>
+        <div class="alarm-box">
+          <p>¿Tu bebé tiene una señal de alarma o se ve muy mal?</p>
+          <a href="emergencias.html" class="btn-alarma">Ir a Emergencias</a>
+        </div>
+      </section>
+
+      <!-- 🔴 NO TOCAR: buscador (puedes cambiar solo el placeholder) -->
+      <div class="buscador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="buscador" placeholder="Buscar un síntoma…" aria-label="Buscar un síntoma">
+      </div>
+
+      <!-- ============================================================
+           🟡 LISTA DE SÍNTOMAS
+           Cada bloque <article> es una tarjeta. Puedes:
+           - editar sus textos (🟢),
+           - copiar un bloque completo para agregar otro síntoma,
+           - borrar un bloque completo para quitarlo.
+           No cambies los nombres de las clases (class="...") ni
+           quites <details> o <summary>.
+           Al final de la lista hay una PLANTILLA lista para copiar.
+           ============================================================ -->
+      <section class="grid-tarjetas" id="lista">
+
+        <!-- ╔═══ INICIO TARJETA: Fiebre ═══╗ -->
+        <article class="tarjeta c-teal">
+          <details>
+            <summary>
+              <!-- 🟢 IMAGEN PEQUEÑA: cambia src. El emoji se muestra si no hay imagen -->
+              <div class="icono" aria-hidden="true">🌡️<img src="img/sintomas/fiebre.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <!-- 🟢 TÍTULO Y RESUMEN -->
+                <h3 class="titulo">Fiebre</h3>
+                <p class="resumen">Temperatura de 38 °C o más.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <!-- 🟢 IMAGEN GRANDE (opcional): si no existe el archivo, se oculta sola -->
+              <figure class="foto"><img src="img/sintomas/fiebre-grande.jpg" alt="Medir la temperatura del bebé" onerror="this.closest('figure').remove()"></figure>
+
+              <!-- 🟢 CONTENIDO: edita, agrega o borra los <li> -->
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Piel caliente, mejillas rojas, irritabilidad o mucho sueño.</li>
+                <li>Se confirma con termómetro: 38 °C o más.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Mide la temperatura con el termómetro del kit y anota hora y valor.</li>
+                <li>Viste al bebé con ropa ligera en un ambiente fresco.</li>
+                <li>Ofrécele leche o líquidos con frecuencia.</li>
+                <li>Consulta al pediatra para saber si debe recibir medicamento y en qué dosis.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Abrigarlo de más.</li>
+                <li>Baños con agua fría o alcohol.</li>
+                <li>Aspirina o medicamentos sin indicación médica.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta de inmediato</strong> si es menor de 3 meses, si hay manchas que no desaparecen al presionar, rigidez en el cuello, convulsión, dificultad para respirar o mucho decaimiento.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Fiebre ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Vómito ═══╗ -->
+        <article class="tarjeta c-naranja">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🤮<img src="img/sintomas/vomito.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Vómito</h3>
+                <p class="resumen">Expulsa con fuerza el contenido del estómago.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/vomito-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Es diferente a regurgitar: el vómito sale con fuerza y en mayor cantidad.</li>
+                <li>Puede venir con malestar, palidez o llanto.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Mantén al bebé con la cabeza elevada o de lado para que no se ahogue.</li>
+                <li>Ofrece líquidos en pequeñas cantidades y con frecuencia; continúa la leche materna o fórmula.</li>
+                <li>Observa cuántos pañales moja y cómo está su ánimo.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Forzarlo a comer.</li>
+                <li>Darle medicamentos sin indicación médica.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si el vómito es verde o tiene sangre, es repetido, el bebé no tolera líquidos, tiene fiebre o signos de deshidratación (boca seca, llanto sin lágrimas, muchas horas sin pañal mojado, mollera hundida).</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Vómito ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Diarrea ═══╗ -->
+        <article class="tarjeta c-azul">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">💧<img src="img/sintomas/diarrea.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Diarrea</h3>
+                <p class="resumen">Deposiciones líquidas y más frecuentes.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/diarrea-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Heces blandas o líquidas, más seguidas que lo habitual.</li>
+                <li>El principal riesgo es la deshidratación.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Sigue ofreciendo leche materna o fórmula.</li>
+                <li>Pregunta al pediatra si debe tomar suero oral y en qué cantidad.</li>
+                <li>Cambia el pañal con frecuencia y protege la piel.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Antidiarreicos sin indicación médica.</li>
+                <li>Quitarle los líquidos.</li>
+                <li>Jugos azucarados o bebidas gaseosas.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si hay sangre o moco en las heces, signos de deshidratación, fiebre alta, vómito repetido o si el bebé es menor de 6 meses.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Diarrea ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Tos y congestión ═══╗ -->
+        <article class="tarjeta c-morado">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🤧<img src="img/sintomas/tos.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Tos y congestión</h3>
+                <p class="resumen">Nariz tapada, mocos y tos.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/tos-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Respira con ruido por la nariz, le cuesta comer o dormir.</li>
+                <li>Tos seca o con flemas, a veces con mocos.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Limpia la nariz con solución salina y un aspirador nasal suave.</li>
+                <li>Mantén un ambiente limpio y con buena ventilación.</li>
+                <li>Ofrécele líquidos y alimentación frecuente en tomas pequeñas.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Jarabes para la tos o la gripa sin indicación médica.</li>
+                <li>Miel en menores de 1 año.</li>
+                <li>Almohadas o inclinar la cuna para dormir: el bebé debe dormir boca arriba sobre una superficie plana y firme.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta de inmediato</strong> si respira muy rápido, se le hunden las costillas, hay silbidos, labios morados, la tos le provoca ahogo, no puede comer o tiene fiebre y es menor de 3 meses.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Tos y congestión ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Llanto inconsolable ═══╗ -->
+        <article class="tarjeta c-rosa">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">😭<img src="img/sintomas/llanto.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Llanto inconsolable</h3>
+                <p class="resumen">Llora mucho y no se calma fácilmente.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/llanto-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Llanto fuerte y prolongado que no mejora al alimentarlo ni al cargarlo.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Revisa si tiene hambre, pañal sucio, gases, calor, frío o ropa apretada.</li>
+                <li>Ayúdalo a eructar, cárgalo, arrúllalo y ofrécele contacto piel con piel.</li>
+                <li>Baja las luces y los ruidos del ambiente.</li>
+                <li>Si te sientes desbordado, déjalo en un lugar seguro como la cuna, respira unos minutos y pide apoyo a otra persona.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Sacudirlo, nunca: puede causar lesiones graves en el cerebro.</li>
+                <li>Darle remedios o infusiones sin indicación médica.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si el llanto es agudo y diferente al habitual, tiene fiebre, vómito, el abdomen duro, rechaza el alimento o se ve decaído.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Llanto inconsolable ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Erupciones en la piel ═══╗ -->
+        <article class="tarjeta c-rojo">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🔴<img src="img/sintomas/erupciones.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Erupciones en la piel</h3>
+                <p class="resumen">Manchas, ronchas o enrojecimiento.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/erupciones-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+
+              <h4>Cómo identificarlo</h4>
+              <ul>
+                <li>Puntos, manchas o ronchas rojas, con o sin picazón.</li>
+                <li>Puede aparecer en el área del pañal, la cara o todo el cuerpo.</li>
+              </ul>
+              <h4>Qué puedes hacer</h4>
+              <ol>
+                <li>Mantén la piel limpia y seca; cambia el pañal con frecuencia.</li>
+                <li>Usa ropa suave de algodón.</li>
+                <li>Observa si hay fiebre u otros síntomas y toma nota de cuándo empezó.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Cremas con corticoides sin indicación médica.</li>
+                <li>Reventar ampollas o rascar la zona.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123</strong> si las manchas no desaparecen al presionarlas, o si hay hinchazón de labios o cara y dificultad para respirar. <strong>Consulta al médico</strong> si hay fiebre, ampollas o la erupción se extiende rápido.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA: Erupciones en la piel ═══╝ -->
+
+        <!-- ============================================================
+             🟢 PLANTILLA PARA AGREGAR UN SÍNTOMA NUEVO
+             La plantilla está justo abajo, "apagada" dentro de un comentario.
+             Para activarla: borra la línea que solo dice "INICIO PLANTILLA"
+             y la línea que solo dice "FIN PLANTILLA" (las dos marcas de
+             comentario). Luego cambia colores (c-teal, c-rosa, c-naranja,
+             c-rojo, c-morado o c-azul), textos e imágenes.
+             ============================================================ -->
+
+        <!-- INICIO PLANTILLA
+        <article class="tarjeta c-teal">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🩺<img src="img/sintomas/nuevo.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Nombre del síntoma</h3>
+                <p class="resumen">Descripción corta.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <figure class="foto"><img src="img/sintomas/nuevo-grande.jpg" alt="" onerror="this.closest('figure').remove()"></figure>
+              <h4>Cómo identificarlo</h4>
+              <ul><li>…</li></ul>
+              <h4>Qué puedes hacer</h4>
+              <ol><li>…</li></ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar"><li>…</li></ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si …</p>
+            </div>
+          </details>
+        </article>
+        FIN PLANTILLA -->
+
+      </section>
+
+      <p class="sin-resultados" id="sinResultados">No encontramos ese síntoma. Prueba con otra palabra.</p>
+
+      <!-- 🟢 AVISO FINAL: puedes cambiar el texto -->
+      <p class="aviso">
+        Baby SOS es una herramienta educativa de orientación y no reemplaza la atención médica profesional.<br>
+        Ante cualquier duda sobre la salud de tu bebé, consulta a un profesional.
+      </p>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       🔴 NO TOCAR: JAVASCRIPT (menú, buscador y tarjetas)
+       ============================================================ -->
+  <script>
+    /* Menú en celular */
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    /* Buscador de síntomas */
+    const buscador = document.getElementById('buscador');
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    const sinResultados = document.getElementById('sinResultados');
+
+    const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    buscador.addEventListener('input', () => {
+      const q = normalizar(buscador.value.trim());
+      let visibles = 0;
+      tarjetas.forEach(t => {
+        const coincide = normalizar(t.textContent).includes(q);
+        t.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+      sinResultados.style.display = visibles === 0 ? 'block' : 'none';
+    });
+
+    /* Abrir una tarjeta a la vez */
+    const detalles = document.querySelectorAll('.tarjeta details');
+    detalles.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) detalles.forEach(o => { if (o !== d) o.open = false; });
+      });
+    });
+  </script>
+
+</body>
+</html>

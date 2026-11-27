@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Interactivo - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #3182ce;
+      --azul-logo: #3498db;
+      --rosa: #ff5376;
+      --verde-menu: #63c2be;
+      --morado: #805ad5;
+      --texto: #334155;
+      --texto-suave: #718096;
+
+      --c-teal: #e6f7f5;
+      --c-rosa: #fde8ed;
+      --c-naranja: #fff5e6;
+      --c-rojo: #ffebeb;
+      --c-morado: #f0eafc;
+      --c-azul: #e8f1fb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Barra de navegación ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--azul-logo); }
+    .brand-text h1 span { color: var(--rosa); }
+    .brand-text p { font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid var(--verde-menu); padding-bottom: 4px; }
+
+    .icon-btn { background: none; border: none; cursor: pointer; color: #4a5568; display: flex; align-items: center; justify-content: center; }
+    .menu-btn { display: none; }
+
+    /* ---------- Encabezado ---------- */
+    .page-head { text-align: center; margin: 20px 0 30px; }
+    .page-title { font-size: 3rem; font-weight: 900; line-height: 1.1; color: var(--azul); margin-bottom: 10px; }
+    .page-title span { color: var(--rosa); }
+    .page-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; max-width: 640px; margin: 0 auto; }
+
+    /* ---------- Pantalla de Inicio / Selección de Categoría ---------- */
+    .quiz-setup {
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .reto-aleatorio {
+      background: linear-gradient(135deg, #f0eafc 0%, #e8f1fb 100%);
+      border: 2px solid #d6bcfa;
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(128, 90, 213, 0.08);
+    }
+
+    .reto-aleatorio h3 { font-size: 1.5rem; font-weight: 900; color: #553c9a; margin-bottom: 8px; }
+    .reto-aleatorio p { font-size: 0.95rem; font-weight: 700; color: #4a5568; margin-bottom: 18px; }
+
+    .btn-principal {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background-color: var(--rosa); color: #fff; font-size: 1.05rem; font-weight: 800;
+      padding: 13px 32px; border-radius: 50px; border: none; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-principal:hover { background-color: #e04465; transform: translateY(-2px); }
+
+    .categorias-titulo { text-align: center; font-size: 1.2rem; font-weight: 800; color: #2b6cb0; margin-bottom: 16px; }
+
+    .grid-categorias {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); border-color: var(--azul); }
+
+    .cat-icono {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; flex-shrink: 0;
+    }
+    .cat-card h4 { font-size: 1.05rem; font-weight: 800; color: #1a202c; margin-bottom: 4px; }
+    .cat-card p { font-size: 0.82rem; font-weight: 600; color: #4a5568; }
+
+    .c-rojo { background: var(--c-rojo); }
+    .c-naranja { background: var(--c-naranja); }
+    .c-teal { background: var(--c-teal); }
+    .c-azul { background: var(--c-azul); }
+
+    /* ---------- Contenedor Activo del Quiz ---------- */
+    .quiz-box {
+      display: none;
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 32px 36px;
+      box-shadow: 0 10px 30px rgba(49, 130, 206, 0.08);
+      border: 2px solid #ebf8ff;
+      animation: fadeIn 0.3s ease;
+    }
+    .quiz-box.activo { display: block; }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-categoria {
+      background: #f0eafc;
+      color: #6b46c1;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    .progreso-texto { font-weight: 800; font-size: 0.9rem; color: var(--texto-suave); }
+
+    .barra-progreso {
+      width: 100%;
+      height: 10px;
+      background: #edf2f7;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .barra-relleno {
+      height: 100%;
+      background: linear-gradient(90deg, var(--verde-menu), var(--azul));
+      width: 20%;
+      transition: width 0.35s ease;
+    }
+
+    .pregunta-texto {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a202c;
+      line-height: 1.4;
+      margin-bottom: 22px;
+    }
+
+    .opciones-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .opcion-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #2d3748;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+
+    .opcion-btn:hover:not(:disabled) {
+      border-color: var(--azul);
+      background: #ebf8ff;
+      transform: translateX(4px);
+    }
+
+    .opcion-letra {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #fff; border: 2px solid #cbd5e0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem; color: #4a5568;
+      flex-shrink: 0;
+    }
+
+    .opcion-btn.correcta {
+      background: #e6fffa;
+      border-color: #38b2ac;
+      color: #234e52;
+    }
+    .opcion-btn.correcta .opcion-letra {
+      background: #38b2ac;
+      border-color: #38b2ac;
+      color: #fff;
+    }
+
+    .opcion-btn.incorrecta {
+      background: #fff5f5;
+      border-color: #f56565;
+      color: #742a2a;
+    }
+    .opcion-btn.incorrecta .opcion-letra {
+      background: #f56565;
+      border-color: #f56565;
+      color: #fff;
+    }
+
+    .opcion-btn:disabled { cursor: default; }
+
+    /* Caja de explicación tras responder */
+    .feedback-box {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.45;
+      animation: fadeIn 0.25s ease;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box.ok { background: #e6f7f5; border-left: 5px solid #319795; color: #234e52; }
+    .feedback-box.mal { background: #ffebeb; border-left: 5px solid #e53e3e; color: #742a2a; }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed #edf2f7;
+    }
+
+    .btn-secundario {
+      background: #edf2f7; color: #4a5568; border: none;
+      padding: 10px 20px; border-radius: 50px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-secundario:hover { background: #e2e8f0; }
+
+    .btn-siguiente {
+      display: none;
+      background: var(--azul); color: #fff; border: none;
+      padding: 12px 28px; border-radius: 50px; font-weight: 800; font-size: 0.98rem;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-siguiente.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .btn-siguiente:hover { background: #2b6cb0; transform: translateY(-2px); }
+
+    /* ---------- Pantalla de Resultados ---------- */
+    .resultados-box {
+      display: none;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(49, 130, 206, 0.08);
+      border: 2px solid #ebf8ff;
+      animation: fadeIn 0.35s ease;
+    }
+    .resultados-box.activo { display: block; }
+
+    .resumen-puntaje { text-align: center; margin-bottom: 28px; }
+    .circulo-nota {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: linear-gradient(135deg, #fde8ed, #e6f7f5);
+      border: 4px solid var(--rosa);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .circulo-nota span { font-size: 2rem; font-weight: 900; color: var(--rosa); line-height: 1; }
+    .circulo-nota small { font-size: 0.8rem; font-weight: 800; color: var(--texto-suave); }
+
+    .resumen-puntaje h3 { font-size: 1.8rem; font-weight: 900; color: var(--azul); margin-bottom: 8px; }
+    .resumen-puntaje p { font-size: 1rem; font-weight: 700; color: #4a5568; }
+
+    .revision-titulo { font-size: 1.15rem; font-weight: 900; color: #2d3748; margin-bottom: 14px; }
+    .lista-revision { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+    .item-revision {
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .item-revision.acierto { border-color: #b2f5ea; background: #f0fff4; }
+    .item-revision.fallo { border-color: #fed7d7; background: #fff5f5; }
+
+    .rev-pregunta { font-weight: 800; font-size: 0.96rem; color: #1a202c; margin-bottom: 8px; }
+    .rev-respuesta { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    .rev-explicacion { font-size: 0.85rem; font-weight: 600; color: #4a5568; line-height: 1.4; }
+
+    .acciones-finales {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- Pie / Aviso ---------- */
+    .aviso {
+      margin-top: auto;
+      padding-top: 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-categorias { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.3rem; }
+      .quiz-box, .resultados-box { padding: 24px 20px; }
+      .pregunta-texto { font-size: 1.12rem; }
+      .brand-text p { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navegación -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html" class="active">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="page-head">
+        <h2 class="page-title">Quiz <span>Baby SOS</span></h2>
+        <p class="page-subtitle">
+          Pon a prueba tus conocimientos sobre primeros auxilios, señales de alarma y cuidado infantil en retos rápidos de 5 preguntas.
+        </p>
+      </section>
+
+      <!-- 1. PANTALLA DE SELECCIÓN -->
+      <section class="quiz-setup" id="pantallaInicio">
+        <div class="reto-aleatorio">
+          <h3>🎯 Reto General Aleatorio</h3>
+          <p>5 preguntas tomadas al azar de todo nuestro banco educativo de 40 situaciones reales.</p>
+          <button class="btn-principal" onclick="iniciarQuiz('Todas')">Comenzar Quiz Aleatorio &rarr;</button>
+        </div>
+
+        <h3 class="categorias-titulo">O elige una categoría específica (5 preguntas):</h3>
+
+        <div class="grid-categorias">
+          <button class="cat-card c-rojo" onclick="iniciarQuiz('Primeros auxilios y emergencias')">
+            <div class="cat-icono">🚑</div>
+            <div>
+              <h4>Primeros auxilios y emergencias</h4>
+              <p>Atragantamiento, RCP, quemaduras y convulsiones.</p>
+            </div>
+          </button>
+
+          <button class="cat-card c-naranja" onclick="iniciarQuiz('Síntomas y señales de alarma')">
+            <div class="cat-icono">🌡️</div>
+            <div>
+              <h4>Síntomas y señales de alarma</h4>
+              <p>Fiebre, dificultad respiratoria y deshidratación.</p>
+            </div>
+          </button>
+
+          <button class="cat-card c-teal" onclick="iniciarQuiz('Cuidados diarios y prevención')">
+            <div class="cat-icono">🍼</div>
+            <div>
+              <h4>Cuidados diarios y prevención</h4>
+              <p>Sueño seguro, baño, higiene y prevención de caídas.</p>
+            </div>
+          </button>
+
+          <button class="cat-card c-azul" onclick="iniciarQuiz('Situaciones cotidianas y toma de decisiones')">
+            <div class="cat-icono">🧭</div>
+            <div>
+              <h4>Toma de decisiones</h4>
+              <p>Golpes, intoxicaciones, viajes en auto y cuándo llamar.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. PANTALLA DE PREGUNTAS -->
+      <section class="quiz-box" id="pantallaQuiz" aria-live="polite">
+        <div class="quiz-top">
+          <span class="badge-categoria" id="etiquetaCategoria">Categoría</span>
+          <span class="progreso-texto" id="textoProgreso">Pregunta 1 de 5</span>
+        </div>
+
+        <div class="barra-progreso">
+          <div class="barra-relleno" id="barraRelleno"></div>
+        </div>
+
+        <h3 class="pregunta-texto" id="textoPregunta">¿Pregunta?</h3>
+
+        <div class="opciones-lista" id="contenedorOpciones"></div>
+
+        <div class="feedback-box" id="cajaFeedback"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-secundario" onclick="volverAlInicio()">&larr; Cambiar tema</button>
+          <button class="btn-siguiente" id="btnSiguiente" onclick="siguientePregunta()">Siguiente &rarr;</button>
+        </div>
+      </section>
+
+      <!-- 3. PANTALLA DE RESULTADOS -->
+      <section class="resultados-box" id="pantallaResultados">
+        <div class="resumen-puntaje">
+          <div class="circulo-nota">
+            <span id="puntajeFinal">5/5</span>
+            <small>aciertos</small>
+          </div>
+          <h3 id="tituloResultado">¡Excelente trabajo!</h3>
+          <p id="mensajeResultado">Estás muy bien preparado para cuidar y proteger a tu bebé.</p>
+        </div>
+
+        <h4 class="revision-titulo">Revisión de tus respuestas:</h4>
+        <div class="lista-revision" id="listaRevision"></div>
+
+        <div class="acciones-finales">
+          <button class="btn-secundario" onclick="volverAlInicio()">Elegir otra categoría</button>
+          <button class="btn-principal" id="btnRepetir">Intentar de nuevo ↻</button>
+        </div>
+      </section>
+
+      <!-- Aviso educativo -->
+      <p class="aviso">
+        Este contenido es únicamente educativo. No sustituye un curso certificado de primeros auxilios, la valoración de un profesional de salud ni las instrucciones del servicio de emergencias.<br>
+        En Colombia, ante cualquier emergencia grave, llama al <strong>123</strong>.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    /* Menú móvil */
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    /* Banco completo de 40 preguntas Baby SOS */
+    const bancoPreguntas = [
+      // CATEGORÍA 1: Primeros auxilios y emergencias
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Un bebé menor de 1 año no puede respirar, llorar ni toser eficazmente porque se está atragantando. ¿Qué respuesta inicial corresponde?",
+        opciones: [
+          "Dar agua para ayudar a bajar el alimento.",
+          "Alternar 5 golpes en la espalda y 5 compresiones torácicas para lactantes.",
+          "Hacer compresiones abdominales.",
+          "Introducir los dedos a ciegas en la boca."
+        ],
+        correcta: 1,
+        explicacion: "En una obstrucción grave en un lactante consciente se alternan 5 golpes en la espalda y 5 compresiones torácicas. Activa emergencias. No se hacen compresiones abdominales ni barridos a ciegas."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "El bebé tose con fuerza después de llevarse un objeto pequeño a la boca. ¿Qué conviene hacer?",
+        opciones: [
+          "Animarlo a seguir tosiendo y vigilarlo de cerca.",
+          "Dar golpes en la espalda inmediatamente aunque tosa con fuerza.",
+          "Ofrecerle comida.",
+          "Meter un dedo para buscar el objeto."
+        ],
+        correcta: 0,
+        explicacion: "Si la tos es fuerte y el bebé puede respirar, permite que tosa y vigílalo continuamente. Si deja de toser eficazmente o no puede respirar, es una emergencia."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Durante un atragantamiento, el bebé pierde la respuesta y deja de respirar normalmente. ¿Qué se debe hacer?",
+        opciones: [
+          "Esperar a que se recupere.",
+          "Darle palmadas suaves en la cara.",
+          "Pedir ayuda, activar emergencias e iniciar RCP según la formación recibida y las indicaciones del operador.",
+          "Darle agua."
+        ],
+        correcta: 2,
+        explicacion: "La falta de respuesta y la respiración anormal son una emergencia. Solicita ayuda e inicia RCP si sabes hacerlo; sigue las instrucciones del servicio de emergencias."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "¿Qué NO se debe hacer ante un bebé que parece tener algo atorado en la garganta?",
+        opciones: [
+          "Pedir ayuda.",
+          "Observar si puede toser.",
+          "Hacer un barrido a ciegas con los dedos dentro de la boca.",
+          "Actuar según la gravedad de la obstrucción."
+        ],
+        correcta: 2,
+        explicacion: "No introduzcas los dedos a ciegas: podrías empujar el objeto más adentro. Retira únicamente un objeto que esté claramente visible y sea fácil de alcanzar."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Un bebé sufre una quemadura por agua caliente. ¿Cuál es una medida inicial adecuada?",
+        opciones: [
+          "Aplicar hielo directamente.",
+          "Enfriar la zona con agua corriente fresca durante 20 minutos.",
+          "Untar mantequilla o pasta dental.",
+          "Reventar las ampollas."
+        ],
+        correcta: 1,
+        explicacion: "Enfría la quemadura con agua corriente fresca durante 20 minutos. No uses hielo, aceites, pasta dental ni remedios caseros. Busca atención médica para valorar la lesión."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Después de una caída, el bebé vomita y está anormalmente somnoliento. ¿Qué debes hacer?",
+        opciones: [
+          "Dejarlo dormir y revisar al día siguiente.",
+          "Darle leche.",
+          "Buscar atención médica urgente.",
+          "Moverlo repetidamente para comprobar si reacciona."
+        ],
+        correcta: 2,
+        explicacion: "Vómitos y somnolencia inusual tras un golpe en la cabeza son señales de alarma. Solicita valoración urgente y evita movimientos innecesarios si sospechas lesión de cuello o espalda."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Un bebé presenta una convulsión. ¿Cuál es la actuación más segura?",
+        opciones: [
+          "Sujetarlo con fuerza para detener los movimientos.",
+          "Poner una cuchara en su boca.",
+          "Retirar objetos cercanos, protegerlo de golpes, medir la duración y pedir ayuda.",
+          "Darle agua durante la convulsión."
+        ],
+        correcta: 2,
+        explicacion: "No lo sujetes ni pongas nada en su boca. Protege el entorno y permanece a su lado. En un bebé, una primera convulsión requiere atención de emergencia; también si dura más de 5 minutos o hay dificultad respiratoria."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "¿Cuándo se debe activar ayuda de emergencia durante una convulsión?",
+        opciones: [
+          "Si es la primera convulsión, dura más de 5 minutos o hay problemas para respirar.",
+          "Solo si aparece fiebre.",
+          "Nunca; todas terminan sin ayuda.",
+          "Únicamente al día siguiente."
+        ],
+        correcta: 0,
+        explicacion: "Una primera convulsión, una duración mayor de 5 minutos, episodios repetidos sin recuperación o dificultad respiratoria requieren atención de emergencia. En bebés menores de 6 meses también se debe activar emergencias."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Un bebé tiene sangrado por una cortadura pequeña. ¿Qué medida inicial suele ser adecuada?",
+        opciones: [
+          "Aplicar presión suave y continua con una gasa o paño limpio.",
+          "Frotar la herida con alcohol.",
+          "Retirar repetidamente la gasa para mirar.",
+          "Aplicar tierra o polvo."
+        ],
+        correcta: 0,
+        explicacion: "Aplica presión continua con material limpio. Si el sangrado es abundante, no se detiene, la herida es profunda o el bebé se encuentra mal, busca atención urgente."
+      },
+      {
+        categoria: "Primeros auxilios y emergencias",
+        pregunta: "Un bebé tiene dificultad para respirar y sus labios se ven azulados. ¿Qué haces?",
+        opciones: [
+          "Esperar 30 minutos.",
+          "Ofrecerle leche.",
+          "Llamar a emergencias inmediatamente.",
+          "Acostarlo boca abajo y dejarlo solo."
+        ],
+        correcta: 2,
+        explicacion: "La dificultad respiratoria y la coloración azulada son signos de emergencia. Llama al servicio de emergencias de inmediato y sigue sus indicaciones."
+      },
+
+      // CATEGORÍA 2: Síntomas y señales de alarma
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "Un bebé de 2 meses tiene una temperatura de 38 °C medida con termómetro. ¿Qué corresponde?",
+        opciones: [
+          "Esperar varios días.",
+          "Buscar valoración médica inmediata.",
+          "Darle un medicamento de adulto.",
+          "Bañarlo con agua fría y no consultar."
+        ],
+        correcta: 1,
+        explicacion: "En menores de 3 meses, una temperatura de 38 °C o más requiere valoración médica inmediata, incluso si el bebé parece estar bien."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Cuál puede ser un signo de dificultad respiratoria?",
+        opciones: [
+          "Hundimiento de la piel entre o debajo de las costillas al respirar.",
+          "Hipo ocasional.",
+          "Estornudos aislados.",
+          "Bostezar antes de dormir."
+        ],
+        correcta: 0,
+        explicacion: "Las retracciones, el aleteo nasal, los quejidos, las pausas respiratorias o los labios azulados requieren atención urgente."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Cuál de estas situaciones puede indicar deshidratación?",
+        opciones: [
+          "Pañales mojados con la frecuencia habitual.",
+          "Boca seca y menos pañales mojados de lo normal.",
+          "Saliva normal.",
+          "Dormir a la hora habitual."
+        ],
+        correcta: 1,
+        explicacion: "Menos orina, boca seca, ausencia de lágrimas, ojos hundidos o decaimiento pueden indicar deshidratación. Consulta con un profesional; si está muy decaído, busca atención urgente."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "El bebé está muy decaído, cuesta despertarlo y no responde como de costumbre. ¿Qué debes hacer?",
+        opciones: [
+          "Esperar a que duerma más.",
+          "Buscar atención médica urgente.",
+          "Darle alimentos a la fuerza.",
+          "Bañarlo para despertarlo."
+        ],
+        correcta: 1,
+        explicacion: "La dificultad para despertarlo o la falta de respuesta habitual es una señal de alarma. Solicita atención urgente."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Qué puede indicar una coloración azulada en labios o lengua?",
+        opciones: [
+          "Un cambio normal después de comer.",
+          "Posible falta de oxígeno y una emergencia.",
+          "Que tiene sueño.",
+          "Que necesita más abrigo únicamente."
+        ],
+        correcta: 1,
+        explicacion: "La coloración azulada de labios o lengua puede indicar un problema grave de oxigenación. Activa emergencias."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "Un bebé presenta vómitos repetidos y no logra retener líquidos. ¿Qué es lo más adecuado?",
+        opciones: [
+          "Ignorarlo durante varios días.",
+          "Consultar pronto con un profesional y vigilar signos de deshidratación.",
+          "Suspender toda alimentación por cuenta propia durante 24 horas.",
+          "Dar medicamentos sin indicación."
+        ],
+        correcta: 1,
+        explicacion: "Los vómitos persistentes pueden causar deshidratación. Busca orientación médica, especialmente si hay menos orina, sangre o color verde en el vómito, decaimiento o dificultad para respirar."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Cuál es una señal de alarma en un bebé con diarrea?",
+        opciones: [
+          "Una deposición blanda aislada y bebé activo.",
+          "Sangre en las heces o signos de deshidratación.",
+          "Que pida alimento.",
+          "Que moje pañales normalmente."
+        ],
+        correcta: 1,
+        explicacion: "La sangre en las heces, la deshidratación, el decaimiento importante o la incapacidad para beber requieren valoración médica."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "El bebé tiene una erupción en la piel acompañada de dificultad para respirar o hinchazón de labios. ¿Qué puede ser?",
+        opciones: [
+          "Una reacción que puede ser grave y requiere emergencias.",
+          "Una irritación leve sin importancia.",
+          "Una señal de sueño.",
+          "Un efecto normal del baño."
+        ],
+        correcta: 0,
+        explicacion: "La combinación de ronchas o hinchazón con dificultad respiratoria puede indicar una reacción alérgica grave. Activa emergencias inmediatamente."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Qué se debe hacer si el bebé tiene fiebre y además está muy decaído o respira con dificultad?",
+        opciones: [
+          "Esperar a que baje sola.",
+          "Buscar atención médica urgente.",
+          "Abrigarlo con muchas mantas.",
+          "Administrar cualquier medicamento disponible."
+        ],
+        correcta: 1,
+        explicacion: "La dificultad respiratoria o el decaimiento marcado son señales de alarma, independientemente de la temperatura. Busca atención urgente."
+      },
+      {
+        categoria: "Síntomas y señales de alarma",
+        pregunta: "¿Qué dato es útil comunicar al personal de salud cuando el bebé está enfermo?",
+        opciones: [
+          "Solo el color de su ropa.",
+          "Edad, temperatura, cuándo comenzaron los síntomas, alimentación y cantidad de pañales mojados.",
+          "La marca del coche.",
+          "Únicamente la hora de la última siesta."
+        ],
+        correcta: 1,
+        explicacion: "La edad, mediciones, evolución de síntomas, alimentación, orina, medicamentos administrados y antecedentes ayudan al equipo médico a evaluar al bebé."
+      },
+
+      // CATEGORÍA 3: Cuidados diarios y prevención
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Cuál es la posición más segura para acostar a dormir a un bebé?",
+        opciones: [
+          "Boca abajo.",
+          "De lado con almohadas.",
+          "Boca arriba.",
+          "Sentado en un sofá."
+        ],
+        correcta: 2,
+        explicacion: "Coloca al bebé boca arriba para cada sueño, sobre una superficie firme, plana y despejada. Si tiene una condición médica especial, sigue las indicaciones de su equipo de salud."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Cómo debe ser el espacio de sueño del bebé?",
+        opciones: [
+          "Con almohadas, peluches y cobijas sueltas.",
+          "Con colchón firme y plano, sin objetos blandos ni ropa de cama suelta.",
+          "En un sofá blando.",
+          "En una cama de adulto con cojines."
+        ],
+        correcta: 1,
+        explicacion: "El espacio debe estar despejado: sin almohadas, peluches, protectores acolchados ni cobijas sueltas. Usa una sábana ajustada."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Es seguro dejar al bebé solo en la bañera por unos segundos?",
+        opciones: [
+          "Sí, si hay poca agua.",
+          "Sí, si tiene juguetes.",
+          "No, nunca debe quedarse solo cerca del agua.",
+          "Sí, si puede sentarse."
+        ],
+        correcta: 2,
+        explicacion: "Nunca dejes a un bebé solo en el baño, ni siquiera por un instante. Ten todo preparado y mantén contacto y supervisión constantes."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "Antes de preparar un biberón, ¿qué práctica ayuda a reducir infecciones?",
+        opciones: [
+          "Lavarse las manos y limpiar los utensilios.",
+          "Probar la leche con la misma cuchara del bebé.",
+          "Dejar el biberón preparado a temperatura ambiente todo el día.",
+          "Usar utensilios sin lavar si parecen limpios."
+        ],
+        correcta: 0,
+        explicacion: "La higiene de manos, la limpieza de superficies y la preparación y conservación correctas de la fórmula según las instrucciones sanitarias reducen riesgos."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Qué se debe hacer antes de administrar un medicamento al bebé?",
+        opciones: [
+          "Usar una dosis calculada para un adulto.",
+          "Confirmar con un profesional el medicamento y la dosis adecuados para su edad y peso.",
+          "Usar la receta de otro niño.",
+          "Duplicar la dosis si no mejora."
+        ],
+        correcta: 1,
+        explicacion: "No improvises ni compartas medicamentos. Verifica el nombre, la concentración y la dosis con un profesional de salud y usa el dispositivo de medición indicado."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Cuál es una práctica segura al cambiar el pañal?",
+        opciones: [
+          "Dejar al bebé solo sobre el cambiador.",
+          "Mantener una mano sobre el bebé y tener los elementos al alcance.",
+          "Alejarse para buscar toallitas.",
+          "Colocarlo en una superficie elevada sin protección."
+        ],
+        correcta: 1,
+        explicacion: "Nunca dejes al bebé solo en una superficie elevada. Prepara los elementos antes de empezar y mantén siempre una mano sobre él."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Cómo se debe sostener a un recién nacido al cargarlo?",
+        opciones: [
+          "Sujetar solo los brazos.",
+          "Apoyar adecuadamente la cabeza y el cuello.",
+          "Levantarlo por las manos.",
+          "Sostenerlo por las axilas sin apoyar la cabeza."
+        ],
+        correcta: 1,
+        explicacion: "Los recién nacidos aún no controlan bien la cabeza y el cuello. Sostén cabeza, cuello y cuerpo de manera estable."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Qué es recomendable para prevenir caídas desde una cama o sofá?",
+        opciones: [
+          "Dejarlo solo si está dormido.",
+          "Mantenerlo en un lugar seguro y no dejarlo sin supervisión en superficies elevadas.",
+          "Poner almohadas alrededor y salir.",
+          "Confiar en que todavía no puede girarse."
+        ],
+        correcta: 1,
+        explicacion: "Los bebés pueden moverse o girarse de forma inesperada. Usa una cuna o superficie segura y mantén supervisión."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Qué se recomienda respecto a los objetos pequeños cerca del bebé?",
+        opciones: [
+          "Dejarlos a su alcance para explorar.",
+          "Mantenerlos fuera de su alcance por riesgo de atragantamiento.",
+          "Dárselos solo cuando esté acostado.",
+          "Ofrecérselos si son brillantes."
+        ],
+        correcta: 1,
+        explicacion: "Monedas, piezas pequeñas, globos desinflados y otros objetos pueden obstruir la vía aérea. Manténlos fuera de su alcance."
+      },
+      {
+        categoria: "Cuidados diarios y prevención",
+        pregunta: "¿Qué práctica ayuda a prevenir infecciones comunes?",
+        opciones: [
+          "Lavarse las manos antes de tocar o alimentar al bebé.",
+          "Compartir cubiertos.",
+          "Evitar limpiar los utensilios.",
+          "Permitir que personas enfermas lo besen."
+        ],
+        correcta: 0,
+        explicacion: "El lavado de manos antes de preparar alimentos, alimentar o cuidar al bebé ayuda a reducir la transmisión de gérmenes."
+      },
+
+      // CATEGORÍA 4: Situaciones cotidianas y toma de decisiones
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "El bebé se golpea la cabeza y pierde el conocimiento, aunque sea por poco tiempo. ¿Qué haces?",
+        opciones: [
+          "Lo observas en casa sin consultar.",
+          "Solicitas atención de emergencia.",
+          "Le das agua.",
+          "Lo sientas y lo sacudes."
+        ],
+        correcta: 1,
+        explicacion: "La pérdida de conocimiento después de un golpe en la cabeza requiere atención de emergencia. Evita movimientos innecesarios."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "Encuentras un producto de limpieza derramado y sospechas que el bebé pudo probarlo. ¿Qué haces?",
+        opciones: [
+          "Provocar el vómito.",
+          "Dar leche o remedios caseros sin indicación.",
+          "Contactar de inmediato con emergencias o un centro de toxicología y conservar el envase.",
+          "Esperar a que aparezcan síntomas."
+        ],
+        correcta: 2,
+        explicacion: "No provoques el vómito ni administres remedios caseros. Busca orientación urgente y proporciona el nombre del producto, cantidad aproximada y hora de exposición."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "El bebé tiene un objeto extraño dentro de la nariz, pero respira con normalidad. ¿Qué conviene hacer?",
+        opciones: [
+          "Introducir pinzas profundamente.",
+          "No intentar empujarlo; buscar orientación médica para retirarlo de forma segura.",
+          "Pedirle que inhale con fuerza.",
+          "Introducir un hisopo."
+        ],
+        correcta: 1,
+        explicacion: "Evita introducir objetos o empujar el elemento. Consulta con un profesional; si hay dificultad respiratoria, sangrado importante o deterioro, activa emergencias."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "Un bebé llora mucho durante un viaje en automóvil. ¿Qué es lo más seguro?",
+        opciones: [
+          "Soltar el cinturón para calmarlo.",
+          "Sacar al bebé de la silla mientras el vehículo avanza.",
+          "Detenerse en un lugar seguro antes de atenderlo.",
+          "Llevarlo en brazos en el asiento delantero."
+        ],
+        correcta: 2,
+        explicacion: "Nunca saques al bebé de su sistema de retención con el vehículo en movimiento. Detente en un lugar seguro y revisa su bienestar."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "¿Dónde debe viajar un bebé en automóvil?",
+        opciones: [
+          "En brazos de un adulto.",
+          "En un sistema de retención infantil adecuado a su talla y correctamente instalado.",
+          "En el asiento delantero sin silla.",
+          "En el regazo de otro niño."
+        ],
+        correcta: 1,
+        explicacion: "Usa una silla infantil homologada, adecuada al tamaño del bebé y correctamente instalada, siguiendo las normas locales y las instrucciones del fabricante."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "El bebé parece tener demasiado calor y está sudando. ¿Qué medida es razonable?",
+        opciones: [
+          "Añadir más cobijas.",
+          "Llevarlo a un lugar fresco, retirar capas excesivas y vigilar su estado.",
+          "Enfriarlo con hielo.",
+          "Dejarlo dentro de un automóvil."
+        ],
+        correcta: 1,
+        explicacion: "Evita el sobrecalentamiento. Trasládalo a un ambiente fresco y retira capas excesivas. Si está muy decaído, tiene dificultad respiratoria o no mejora, busca atención urgente."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "¿Qué haces si el bebé se atraganta con alimento, pero todavía puede llorar y respirar?",
+        opciones: [
+          "Observarlo de cerca y permitir la tos eficaz.",
+          "Dar golpes abdominales.",
+          "Darle más comida.",
+          "Meter los dedos en su garganta."
+        ],
+        correcta: 0,
+        explicacion: "Si puede llorar, respirar y toser con fuerza, vigílalo y permite que tosa. Si la tos deja de ser eficaz o no puede respirar, activa emergencias y aplica primeros auxilios apropiados para lactantes."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "El bebé tiene una herida con un objeto incrustado. ¿Qué debes evitar?",
+        opciones: [
+          "Buscar atención médica.",
+          "Proteger el área.",
+          "Retirar el objeto incrustado por tu cuenta.",
+          "Mantener al bebé tranquilo."
+        ],
+        correcta: 2,
+        explicacion: "No retires objetos incrustados: pueden estar limitando el sangrado. Busca atención urgente y evita presionar directamente sobre el objeto."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "¿Qué información debes tener a mano al llamar a emergencias?",
+        opciones: [
+          "Dirección exacta, edad del bebé, qué ocurrió y cómo está respirando y respondiendo.",
+          "Solo el nombre del bebé.",
+          "La marca de su ropa.",
+          "Únicamente el nombre del cuidador."
+        ],
+        correcta: 0,
+        explicacion: "Da la ubicación exacta, número de contacto, edad, descripción breve del incidente, estado de conciencia y respiración. No cuelgues hasta que te lo indiquen."
+      },
+      {
+        categoria: "Situaciones cotidianas y toma de decisiones",
+        pregunta: "Si no estás seguro de cómo actuar ante una emergencia del bebé, ¿cuál es la mejor decisión?",
+        opciones: [
+          "Buscar consejos al azar en redes sociales.",
+          "Esperar sin hacer nada.",
+          "Llamar al servicio de emergencias o buscar atención médica y seguir instrucciones profesionales.",
+          "Administrar un remedio casero."
+        ],
+        correcta: 2,
+        explicacion: "Ante una situación potencialmente grave, prioriza la ayuda profesional. Sigue las instrucciones del operador y no retrases la atención por buscar respuestas en internet."
+      }
+    ];
+
+    /* Variables de estado del Quiz */
+    let preguntasActuales = [];
+    let indiceActual = 0;
+    let puntaje = 0;
+    let historialRespuestas = [];
+    let categoriaSeleccionada = 'Todas';
+    const TOTAL_PREGUNTAS = 5;
+    const letras = ['A', 'B', 'C', 'D'];
+
+    /* Referencias del DOM */
+    const pantallaInicio = document.getElementById('pantallaInicio');
+    const pantallaQuiz = document.getElementById('pantallaQuiz');
+    const pantallaResultados = document.getElementById('pantallaResultados');
+
+    function barajar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function iniciarQuiz(categoria) {
+      categoriaSeleccionada = categoria;
+      const filtradas = categoria === 'Todas'
+        ? bancoPreguntas
+        : bancoPreguntas.filter(p => p.categoria === categoria);
+
+      preguntasActuales = barajar(filtradas).slice(0, TOTAL_PREGUNTAS);
+      indiceActual = 0;
+      puntaje = 0;
+      historialRespuestas = [];
+
+      pantallaInicio.style.display = 'none';
+      pantallaResultados.classList.remove('activo');
+      pantallaQuiz.classList.add('activo');
+
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      const q = preguntasActuales[indiceActual];
+      document.getElementById('etiquetaCategoria').textContent = q.categoria;
+      document.getElementById('textoProgreso').textContent = `Pregunta ${indiceActual + 1} de ${TOTAL_PREGUNTAS}`;
+      document.getElementById('barraRelleno').style.width = `${((indiceActual + 1) / TOTAL_PREGUNTAS) * 100}%`;
+      document.getElementById('textoPregunta').textContent = q.pregunta;
+
+      const contenedor = document.getElementById('contenedorOpciones');
+      contenedor.innerHTML = '';
+
+      const cajaFeedback = document.getElementById('cajaFeedback');
+      cajaFeedback.className = 'feedback-box';
+      cajaFeedback.innerHTML = '';
+
+      const btnSiguiente = document.getElementById('btnSiguiente');
+      btnSiguiente.classList.remove('visible');
+      btnSiguiente.textContent = indiceActual === TOTAL_PREGUNTAS - 1 ? 'Ver resultados ✓' : 'Siguiente →';
+
+      q.opciones.forEach((opcion, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opcion-btn';
+        btn.innerHTML = `<span class="opcion-letra">${letras[idx]}</span><span>${opcion}</span>`;
+        btn.onclick = () => seleccionarRespuesta(idx);
+        contenedor.appendChild(btn);
+      });
+    }
+
+    function seleccionarRespuesta(indiceElegido) {
+      const q = preguntasActuales[indiceActual];
+      const botones = document.querySelectorAll('.opcion-btn');
+      const esCorrecta = indiceElegido === q.correcta;
+
+      if (esCorrecta) puntaje++;
+
+      botones.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correcta) {
+          btn.classList.add('correcta');
+        } else if (idx === indiceElegido && !esCorrecta) {
+          btn.classList.add('incorrecta');
+        }
+      });
+
+      historialRespuestas.push({
+        pregunta: q.pregunta,
+        elegida: q.opciones[indiceElegido],
+        correctaTexto: q.opciones[q.correcta],
+        esCorrecta,
+        explicacion: q.explicacion
+      });
+
+      const cajaFeedback = document.getElementById('cajaFeedback');
+      cajaFeedback.className = `feedback-box visible ${esCorrecta ? 'ok' : 'mal'}`;
+      cajaFeedback.innerHTML = `<strong>${esCorrecta ? '¡Correcto!' : 'Respuesta incorrecta.'}</strong> ${q.explicacion}`;
+
+      document.getElementById('btnSiguiente').classList.add('visible');
+    }
+
+    function siguientePregunta() {
+      indiceActual++;
+      if (indiceActual < TOTAL_PREGUNTAS) {
+        mostrarPregunta();
+      } else {
+        mostrarResultados();
+      }
+    }
+
+    function mostrarResultados() {
+      pantallaQuiz.classList.remove('activo');
+      pantallaResultados.classList.add('activo');
+
+      document.getElementById('puntajeFinal').textContent = `${puntaje}/${TOTAL_PREGUNTAS}`;
+
+      const titulo = document.getElementById('tituloResultado');
+      const mensaje = document.getElementById('mensajeResultado');
+
+      if (puntaje === 5) {
+        titulo.textContent = '¡Puntaje perfecto!';
+        mensaje.textContent = 'Dominas muy bien estas medidas de cuidado y prevención infantil.';
+      } else if (puntaje >= 3) {
+        titulo.textContent = '¡Buen trabajo!';
+        mensaje.textContent = 'Tienes buenas bases, revisa los detalles abajo para reforzar lo aprendido.';
+      } else {
+        titulo.textContent = '¡Sigue practicando!';
+        mensaje.textContent = 'Cada intento te ayuda a estar mejor preparado ante una emergencia real.';
+      }
+
+      const lista = document.getElementById('listaRevision');
+      lista.innerHTML = '';
+
+      historialRespuestas.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = `item-revision ${item.esCorrecta ? 'acierto' : 'fallo'}`;
+        div.innerHTML = `
+          <p class="rev-pregunta">${i + 1}. ${item.pregunta}</p>
+          <p class="rev-respuesta">${item.esCorrecta
+            ? `✅ Tu respuesta: ${item.elegida}`
+            : `❌ Elegiste: ${item.elegida}<br>✅ Correcta: ${item.correctaTexto}`
+          }</p>
+          <p class="rev-explicacion">${item.explicacion}</p>
+        `;
+        lista.appendChild(div);
+      });
+
+      document.getElementById('btnRepetir').onclick = () => iniciarQuiz(categoriaSeleccionada);
+    }
+
+    function volverAlInicio() {
+      pantallaQuiz.classList.remove('activo');
+      pantallaResultados.classList.remove('activo');
+      pantallaInicio.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergencias - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: #334155;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ---------- Navbar (igual que el inicio) ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: #3498db; }
+    .brand-text h1 span { color: #ff5376; }
+    .brand-text p { font-size: 0.75rem; color: #718096; font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid #63c2be; padding-bottom: 4px; }
+
+    .icon-btn { background: none; border: none; cursor: pointer; color: #4a5568; display: flex; align-items: center; justify-content: center; }
+    .menu-btn { display: none; }
+
+    /* ---------- Encabezado de la página ---------- */
+    .page-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin: 24px 0 28px;
+    }
+    .page-title { font-size: 3rem; font-weight: 900; line-height: 1.1; color: #3182ce; margin-bottom: 10px; }
+    .page-title span { color: #ff5376; }
+    .page-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; max-width: 560px; }
+
+    .call-box {
+      background: #fff;
+      border: 2px solid #ffd6de;
+      border-radius: 24px;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(255, 83, 118, 0.1);
+    }
+    .call-box p { font-size: 0.85rem; font-weight: 700; color: #718096; margin-bottom: 8px; }
+    .btn-llamar {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: #ff5376; color: #fff;
+      font-size: 1.3rem; font-weight: 900;
+      padding: 12px 32px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-llamar:hover { background-color: #e04465; transform: translateY(-2px); }
+
+    /* ---------- Filtros ---------- */
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .chip {
+      border: 2px solid #d9e8f2; background: #fff; color: #4a5568;
+      font-weight: 800; font-size: 0.9rem;
+      padding: 8px 18px; border-radius: 50px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: #63c2be; }
+    .chip.activo { background: #3182ce; border-color: #3182ce; color: #fff; }
+
+    /* ---------- Tarjetas de emergencias ---------- */
+    .grid-emergencias {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .emergencia { border-radius: 20px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .emergencia:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transform: translateY(-3px); }
+    .emergencia[hidden] { display: none; }
+
+    .c-teal   { background: #e6f7f5; }
+    .c-rosa   { background: #fde8ed; }
+    .c-naranja{ background: #fff5e6; }
+    .c-rojo   { background: #ffebeb; }
+    .c-morado { background: #f0eafc; }
+    .c-azul   { background: #e8f1fb; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 18px;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .em-icono {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.75);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+    }
+    .em-titulo { font-size: 1.1rem; font-weight: 800; color: #1a202c; margin-bottom: 4px; }
+    .em-desc { font-size: 0.8rem; color: #718096; font-weight: 600; line-height: 1.3; }
+
+    .flecha { transition: transform 0.25s; color: #4a5568; }
+    details[open] .flecha { transform: rotate(180deg); }
+
+    .etiqueta {
+      display: inline-block; margin-top: 8px;
+      font-size: 0.72rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 50px;
+    }
+    .et-123 { background: #ff5376; color: #fff; }
+    .et-consulta { background: #fff; color: #dd6b20; border: 1.5px solid #fbd38d; }
+
+    .detalle { padding: 4px 20px 22px; }
+    .detalle h4 { font-size: 0.95rem; font-weight: 900; margin: 14px 0 8px; color: #2b6cb0; }
+    .detalle h4.evitar-t { color: #c53030; }
+    .detalle ol, .detalle ul { padding-left: 20px; }
+    .detalle li { font-size: 0.9rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; color: #2d3748; }
+    .detalle ul.evitar { list-style: none; padding-left: 0; }
+    .detalle ul.evitar li { padding-left: 24px; position: relative; }
+    .detalle ul.evitar li::before { content: "✕"; position: absolute; left: 0; color: #e53e3e; font-weight: 900; }
+
+    .alerta {
+      margin-top: 14px; background: #fff; border-left: 5px solid #ff5376;
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 0.85rem; font-weight: 700; color: #2d3748; line-height: 1.4;
+    }
+    .alerta strong { color: #e53e3e; }
+    .nota { margin-top: 10px; font-size: 0.78rem; font-style: italic; color: #718096; font-weight: 600; }
+
+    /* ---------- Pie ---------- */
+    .aviso {
+      margin-top: 32px; text-align: center;
+      font-size: 0.85rem; font-weight: 700; color: #718096; line-height: 1.5;
+    }
+    #mensaje-estado { text-align: center; margin-top: 10px; font-size: 0.9rem; color: #718096; font-style: italic; min-height: 20px; }
+
+    /* Botón flotante de llamada (solo celular) */
+    .flotante {
+      display: none;
+      position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10;
+      justify-content: center;
+    }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #3182ce; outline-offset: 3px; }
+
+    /* ---------- Adaptabilidad ---------- */
+    @media (max-width: 1000px) {
+      .grid-emergencias { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+      .page-head { grid-template-columns: 1fr; text-align: center; }
+      .page-subtitle { margin: 0 auto; }
+      .call-box { display: none; }
+      .flotante { display: flex; }
+      .app-container { padding-bottom: 100px; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-emergencias { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.3rem; }
+      .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navegación -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html" class="active">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- Encabezado -->
+      <section class="page-head">
+        <div>
+          <h2 class="page-title">Emergencias: <span>actúa rápido</span></h2>
+          <p class="page-subtitle">
+            Toca una situación para ver qué hacer, qué evitar y cuándo pedir ayuda. Si el bebé está en peligro, llama primero.
+          </p>
+        </div>
+        <div class="call-box">
+          <p>Línea de emergencias</p>
+          <a href="tel:123" class="btn-llamar">📞 Llamar al 123</a>
+        </div>
+      </section>
+
+      <!-- Filtros -->
+      <div class="filtros" role="group" aria-label="Filtrar emergencias">
+        <button class="chip activo" data-filtro="todas">Todas</button>
+        <button class="chip" data-filtro="123">Llama al 123 primero</button>
+        <button class="chip" data-filtro="consulta">Valora y consulta</button>
+      </div>
+
+      <!-- Emergencias -->
+      <section class="grid-emergencias">
+
+        <!-- Atragantamiento -->
+        <article class="emergencia c-rojo" data-nivel="123">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">😮</div>
+              <div>
+                <h3 class="em-titulo">Atragantamiento</h3>
+                <p class="em-desc">No puede toser, llorar ni respirar.</p>
+                <span class="etiqueta et-123">Llama al 123</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer (bebé menor de 1 año)</h4>
+              <ol>
+                <li>Si tose fuerte o llora, déjalo toser. No intervengas.</li>
+                <li>Si no puede toser, llorar ni respirar, pide a alguien que llame al 123.</li>
+                <li>Ponlo boca abajo sobre tu antebrazo, apoyado en tu muslo, con la cabeza más baja que el cuerpo. Sostén su mandíbula sin presionar la garganta.</li>
+                <li>Da 5 golpes firmes en la espalda, entre los omóplatos, con la base de la palma.</li>
+                <li>Voltéalo boca arriba y da 5 compresiones en el centro del pecho con dos dedos, justo debajo de la línea de los pezones.</li>
+                <li>Repite 5 golpes y 5 compresiones hasta que expulse el objeto o llore. Si queda sin responder, inicia RCP.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Meter el dedo a ciegas en la boca.</li>
+                <li>Colgarlo de los pies o sacudirlo.</li>
+                <li>Hacer la maniobra de Heimlich abdominal en menores de 1 año.</li>
+                <li>Darle agua.</li>
+              </ul>
+              <p class="alerta"><strong>Siempre</strong> debe ser valorado por un médico, aunque expulse el objeto.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- RCP -->
+        <article class="emergencia c-rosa" data-nivel="123">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">❤️</div>
+              <div>
+                <h3 class="em-titulo">No responde ni respira</h3>
+                <p class="em-desc">Paro respiratorio o cardíaco: RCP en bebés.</p>
+                <span class="etiqueta et-123">Llama al 123</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Estimúlalo con palmadas suaves en la planta del pie y mira si respira (los jadeos no cuentan).</li>
+                <li>Pide a alguien que llame al 123 con el altavoz. Si estás solo, haz 2 minutos de RCP y luego llama.</li>
+                <li>Acuéstalo boca arriba sobre una superficie firme.</li>
+                <li>Pon dos dedos en el centro del pecho, debajo de la línea de los pezones.</li>
+                <li>Da 30 compresiones: hunde el pecho cerca de 4 cm (un tercio de su grosor), a un ritmo rápido de 100 a 120 por minuto, dejando que el pecho suba.</li>
+                <li>Da 2 respiraciones suaves cubriendo con tu boca la boca y la nariz del bebé. El pecho debe elevarse.</li>
+                <li>Continúa 30 compresiones y 2 respiraciones hasta que respire, llegue la ayuda o no puedas seguir.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Detener las compresiones por mucho tiempo.</li>
+                <li>Soplar con fuerza: en un bebé basta un soplo suave.</li>
+                <li>Inclinar la cabeza hacia atrás de más: déjala casi recta.</li>
+              </ul>
+              <p class="nota">La RCP se aprende mejor en un curso práctico con muñeco.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Convulsiones -->
+        <article class="emergencia c-morado" data-nivel="123">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">⚡</div>
+              <div>
+                <h3 class="em-titulo">Convulsiones</h3>
+                <p class="em-desc">Movimientos bruscos, cuerpo rígido o mirada perdida.</p>
+                <span class="etiqueta et-123">Llama al 123</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Mantén la calma y anota la hora en que empezó.</li>
+                <li>Acuéstalo de lado sobre una superficie blanda y segura. Retira objetos cercanos.</li>
+                <li>Afloja la ropa del cuello y cuida que pueda respirar.</li>
+                <li>Observa cuánto dura y cómo son los movimientos.</li>
+                <li>Cuando termine, déjalo de lado y vigila su respiración hasta que llegue la ayuda.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Sujetarlo o inmovilizarlo.</li>
+                <li>Meterle objetos o los dedos en la boca.</li>
+                <li>Darle líquidos o medicamentos durante la crisis.</li>
+                <li>Meterlo en agua.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123</strong> si es la primera vez, dura más de 5 minutos, no respira bien al terminar o se repite.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Alergia grave -->
+        <article class="emergencia c-naranja" data-nivel="123">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🤧</div>
+              <div>
+                <h3 class="em-titulo">Reacción alérgica grave</h3>
+                <p class="em-desc">Cara o labios hinchados, ronchas, dificultad para respirar.</p>
+                <span class="etiqueta et-123">Llama al 123</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Llama al 123 de inmediato.</li>
+                <li>Retira lo que causó la reacción (restos de alimento de la boca, aguijón visible).</li>
+                <li>Mantenlo acostado y tranquilo. Si le cuesta respirar, déjalo en la posición donde respire mejor; si vomita, de lado.</li>
+                <li>Si tiene un autoinyector de epinefrina recetado por su médico, úsalo como se le indicó.</li>
+                <li>Vigila su respiración y prepárate para hacer RCP si deja de respirar.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Darle comida o bebida.</li>
+                <li>Esperar a ver si mejora solo.</li>
+                <li>Ponerlo de pie o caminando.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Intoxicación -->
+        <article class="emergencia c-teal" data-nivel="123">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🧪</div>
+              <div>
+                <h3 class="em-titulo">Intoxicación</h3>
+                <p class="em-desc">Tragó medicinas, productos de limpieza u otra sustancia.</p>
+                <span class="etiqueta et-123">Llama al 123</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Aleja al bebé de la sustancia y retira lo que tenga en la boca.</li>
+                <li>Identifica qué fue, cuánto y hace cuánto tiempo. Guarda el envase.</li>
+                <li>Llama al 123 y sigue las instrucciones que te den.</li>
+                <li>Si cayó en la piel o en los ojos, lava con abundante agua durante 15 minutos.</li>
+                <li>Si está dormido o convulsiona, acuéstalo de lado.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Provocarle el vómito.</li>
+                <li>Darle leche, agua, aceite o remedios caseros.</li>
+                <li>Esperar a que aparezcan síntomas.</li>
+              </ul>
+              <p class="alerta"><strong>Llama siempre</strong>, aunque el bebé se vea bien.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Quemaduras -->
+        <article class="emergencia c-naranja" data-nivel="consulta">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🔥</div>
+              <div>
+                <h3 class="em-titulo">Quemaduras</h3>
+                <p class="em-desc">Agua caliente, comida, plancha, sol o electricidad.</p>
+                <span class="etiqueta et-consulta">Valora y consulta</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Aleja al bebé de la fuente de calor.</li>
+                <li>Enfría la zona con agua corriente fresca (no helada) durante 10 a 20 minutos.</li>
+                <li>Retira la ropa y el pañal flojos alrededor de la zona, salvo que estén pegados a la piel.</li>
+                <li>Cubre con una gasa estéril o tela limpia, sin apretar.</li>
+                <li>Mantén abrigado el resto del cuerpo para que no se enfríe.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Hielo, mantequilla, aceite, pasta dental o remedios caseros.</li>
+                <li>Reventar las ampollas.</li>
+                <li>Despegar ropa adherida a la piel.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123</strong> si es en la cara, manos, genitales o articulaciones, si es más grande que la palma del bebé, si hay ampollas o piel blanca o negra, o si fue por electricidad, químicos o humo.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Golpe en la cabeza -->
+        <article class="emergencia c-azul" data-nivel="consulta">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🤕</div>
+              <div>
+                <h3 class="em-titulo">Caída o golpe en la cabeza</h3>
+                <p class="em-desc">Chichón, caída de la cama, cuna o brazos.</p>
+                <span class="etiqueta et-consulta">Valora y consulta</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Consuélalo con calma y revisa la zona del golpe.</li>
+                <li>Si hay chichón, aplica una compresa fría envuelta en un paño durante 10 minutos.</li>
+                <li>Si sangra, presiona con una gasa limpia.</li>
+                <li>Obsérvalo durante las siguientes 24 horas: ánimo, alimentación y sueño.</li>
+                <li>Si sospechas lesión en el cuello o fue una caída de altura, no lo muevas y llama al 123.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Sacudirlo.</li>
+                <li>Dejarlo solo sin vigilancia.</li>
+                <li>Darle medicamentos sin indicación médica.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123</strong> si pierde el conocimiento, vomita varias veces, está muy dormido y cuesta despertarlo, convulsiona, llora sin consuelo, sale sangre o líquido por nariz u oídos, o la mollera se ve abultada. Todo golpe fuerte en la cabeza de un bebé menor de 1 año debe verlo un médico.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Heridas -->
+        <article class="emergencia c-rosa" data-nivel="consulta">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🩹</div>
+              <div>
+                <h3 class="em-titulo">Heridas y sangrado</h3>
+                <p class="em-desc">Cortes, raspones y sangrado por la nariz.</p>
+                <span class="etiqueta et-consulta">Valora y consulta</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Lávate las manos y ponte los guantes del kit.</li>
+                <li>Presiona directamente con una gasa estéril durante 10 minutos, sin levantarla para mirar.</li>
+                <li>Si la gasa se empapa, pon otra encima sin retirar la primera.</li>
+                <li>Si la herida es pequeña y ya no sangra, lávala con agua y jabón y cúbrela con un apósito.</li>
+                <li>Si es posible, mantén elevada la zona herida.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Retirar objetos clavados.</li>
+                <li>Echar alcohol o yodo directamente en la herida.</li>
+                <li>Usar algodón sobre la herida.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123</strong> si el sangrado no para en 10 minutos, la herida es profunda o larga, hay un objeto clavado, es una mordedura o está en la cara.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- Fiebre -->
+        <article class="emergencia c-teal" data-nivel="consulta">
+          <details>
+            <summary>
+              <div class="em-icono" aria-hidden="true">🌡️</div>
+              <div>
+                <h3 class="em-titulo">Fiebre</h3>
+                <p class="em-desc">Temperatura de 38 °C o más.</p>
+                <span class="etiqueta et-consulta">Valora y consulta</span>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Mide la temperatura con el termómetro del kit y anota la hora y el valor.</li>
+                <li>Viste al bebé con ropa ligera en un ambiente fresco.</li>
+                <li>Ofrécele leche o líquidos con frecuencia.</li>
+                <li>Vigila su ánimo, su respiración, cómo come y si moja los pañales.</li>
+                <li>Consulta al pediatra: él indicará si debe darle medicamento y en qué dosis.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Abrigarlo de más.</li>
+                <li>Baños con agua fría o frotarlo con alcohol.</li>
+                <li>Darle aspirina o cualquier medicamento sin indicación médica.</li>
+              </ul>
+              <p class="alerta"><strong>Ve a urgencias de inmediato</strong> si es menor de 3 meses y tiene 38 °C o más, o si hay manchas en la piel que no desaparecen al presionar, rigidez en el cuello, convulsión, dificultad para respirar o mucho decaimiento.</p>
+            </div>
+          </details>
+        </article>
+
+      </section>
+
+      <p id="mensaje-estado" role="status"></p>
+
+      <p class="aviso">
+        Baby SOS es una herramienta educativa de orientación y no reemplaza la atención médica profesional.<br>
+        Ante cualquier duda, llama al 123.
+      </p>
+    </main>
+  </div>
+
+  <!-- Botón flotante de llamada para celular -->
+  <div class="flotante">
+    <a href="tel:123" class="btn-llamar">📞 Llamar al 123</a>
+  </div>
+
+  <script>
+    const mensaje = document.getElementById('mensaje-estado');
+
+    /* Menú en celular */
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    /* Filtros por nivel de urgencia */
+    const chips = document.querySelectorAll('.chip');
+    const tarjetas = document.querySelectorAll('.emergencia');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('activo'));
+        chip.classList.add('activo');
+        const filtro = chip.dataset.filtro;
+        tarjetas.forEach(t => {
+          t.hidden = !(filtro === 'todas' || t.dataset.nivel === filtro);
+        });
+        mensaje.textContent = '';
+      });
+    });
+
+    /* Abrir una emergencia a la vez */
+    const detalles = document.querySelectorAll('.emergencia details');
+    detalles.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) {
+          detalles.forEach(o => { if (o !== d) o.open = false; });
+          mensaje.textContent = `Viendo: ${d.querySelector('.em-titulo').textContent}`;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

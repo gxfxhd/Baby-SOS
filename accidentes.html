@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accidentes - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  GUÍA DE EDICIÓN  (accidentes.html)                              ║
+  ║                                                                  ║
+  ║  🟢 EDITABLE     Cambia textos, imágenes y enlaces con           ║
+  ║                  tranquilidad.                                   ║
+  ║  🟡 CON CUIDADO  Puedes cambiar valores (colores, tamaños) pero  ║
+  ║                  no borres nombres de clases ni etiquetas.       ║
+  ║  🔴 NO TOCAR     Estructura y JavaScript. Si lo cambias, la      ║
+  ║                  página puede dejar de funcionar.                ║
+  ║                                                                  ║
+  ║  IMÁGENES: crea una carpeta "img/accidentes" junto a este        ║
+  ║  archivo. Ejemplo: img/accidentes/caida.png. Si la imagen no     ║
+  ║  existe, se muestra un emoji en su lugar (no se ve rota).        ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <style>
+    /* ================================================================
+       🟢 COLORES DE LA PÁGINA — cambia aquí los colores principales
+       ================================================================ */
+    :root {
+      --azul: #3182ce;
+      --azul-logo: #3498db;
+      --rosa: #ff5376;
+      --verde-menu: #63c2be;
+      --texto: #334155;
+      --texto-suave: #718096;
+
+      /* Colores pastel de las tarjetas */
+      --c-teal: #e6f7f5;
+      --c-rosa: #fde8ed;
+      --c-naranja: #fff5e6;
+      --c-rojo: #ffebeb;
+      --c-morado: #f0eafc;
+      --c-azul: #e8f1fb;
+    }
+
+    /* ================================================================
+       🟡 ESTILOS BASE — puedes ajustar tamaños y espacios
+       ================================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; width: 100%; flex: 1; }
+
+    /* ---------- Barra de navegación ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--azul-logo); }
+    .brand-text h1 span { color: var(--rosa); }
+    .brand-text p { font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid var(--verde-menu); padding-bottom: 4px; }
+
+    .icon-btn { background: none; border: none; cursor: pointer; color: #4a5568; display: flex; align-items: center; justify-content: center; }
+    .menu-btn { display: none; }
+
+    /* ---------- Encabezado de la página ---------- */
+    .page-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin: 24px 0 28px; }
+    .page-title { font-size: 3rem; font-weight: 900; line-height: 1.1; color: var(--azul); margin-bottom: 10px; }
+    .page-title span { color: var(--rosa); }
+    .page-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; max-width: 580px; }
+
+    .alarm-box {
+      background: #fff; border: 2px solid #ffd6de; border-radius: 24px;
+      padding: 18px 24px; text-align: center; max-width: 280px;
+      box-shadow: 0 6px 15px rgba(255, 83, 118, 0.1);
+    }
+    .alarm-box p { font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); margin-bottom: 10px; line-height: 1.35; }
+    .btn-alarma {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--rosa); color: #fff; font-size: 1rem; font-weight: 900;
+      padding: 10px 26px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-alarma:hover { background-color: #e04465; transform: translateY(-2px); }
+
+    /* ---------- Buscador ---------- */
+    .buscador { position: relative; margin-bottom: 24px; max-width: 420px; }
+    .buscador input {
+      width: 100%; padding: 12px 18px 12px 46px; font-size: 1rem; font-weight: 700;
+      border: 2px solid #d9e8f2; border-radius: 50px; background: #fff; color: var(--texto); outline: none;
+    }
+    .buscador input:focus { border-color: var(--verde-menu); }
+    .buscador svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); }
+
+    /* ---------- Tarjetas de accidentes ---------- */
+    .grid-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+
+    .tarjeta { border-radius: 20px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .tarjeta:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transform: translateY(-3px); }
+    .tarjeta[hidden] { display: none; }
+
+    .c-teal { background: var(--c-teal); }
+    .c-rosa { background: var(--c-rosa); }
+    .c-naranja { background: var(--c-naranja); }
+    .c-rojo { background: var(--c-rojo); }
+    .c-morado { background: var(--c-morado); }
+    .c-azul { background: var(--c-azul); }
+
+    summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 18px; }
+    summary::-webkit-details-marker { display: none; }
+
+    .icono {
+      position: relative; width: 56px; height: 56px; border-radius: 16px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.75);
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+    }
+    .icono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .titulo { font-size: 1.1rem; font-weight: 800; color: #1a202c; margin-bottom: 4px; }
+    .resumen { font-size: 0.8rem; color: var(--texto-suave); font-weight: 600; line-height: 1.3; }
+
+    .flecha { transition: transform 0.25s; color: #4a5568; }
+    details[open] .flecha { transform: rotate(180deg); }
+
+    .detalle { padding: 4px 20px 22px; }
+    .detalle h4 { font-size: 0.95rem; font-weight: 900; margin: 14px 0 8px; color: #2b6cb0; }
+    .detalle h4.evitar-t { color: #c53030; }
+    .detalle ol, .detalle ul { padding-left: 20px; }
+    .detalle li { font-size: 0.9rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; color: #2d3748; }
+    .detalle ul.evitar { list-style: none; padding-left: 0; }
+    .detalle ul.evitar li { padding-left: 24px; position: relative; }
+    .detalle ul.evitar li::before { content: "✕"; position: absolute; left: 0; color: #e53e3e; font-weight: 900; }
+
+    .alerta {
+      margin-top: 14px; background: #fff; border-left: 5px solid var(--rosa);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700; color: #2d3748; line-height: 1.4;
+    }
+    .alerta strong { color: #e53e3e; }
+
+    .sin-resultados { display: none; text-align: center; margin-top: 20px; font-weight: 700; color: var(--texto-suave); }
+
+    /* ---------- Sección Checklist de Prevención ---------- */
+    .prevencion-box {
+      margin-top: 44px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px 32px;
+      border: 2px solid #e3eef6;
+      box-shadow: 0 8px 20px rgba(49, 130, 206, 0.05);
+    }
+
+    .prevencion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .prevencion-header h3 { font-size: 1.45rem; font-weight: 900; color: #2b6cb0; }
+    .prevencion-header p { font-size: 0.92rem; font-weight: 700; color: var(--texto-suave); }
+
+    .contador-check {
+      background: #e6f7f5;
+      color: #2c7a7b;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #edf2f7;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .check-item:hover { border-color: var(--verde-menu); }
+    .check-item input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: #319795; cursor: pointer; flex-shrink: 0;
+    }
+    .check-item span { font-size: 0.92rem; font-weight: 700; color: #2d3748; line-height: 1.35; }
+    .check-item.completado { background: #e6f7f5; border-color: #b2f5ea; }
+    .check-item.completado span { text-decoration: line-through; color: #2c7a7b; }
+
+    .aviso { margin-top: 32px; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); line-height: 1.5; }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    /* ---------- Adaptación a celular y tablet ---------- */
+    @media (max-width: 1000px) { .grid-tarjetas { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+      .page-head { grid-template-columns: 1fr; text-align: center; }
+      .page-subtitle { margin: 0 auto; }
+      .alarm-box { margin: 0 auto; }
+      .buscador { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-tarjetas, .checklist-grid { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.3rem; }
+      .prevencion-box { padding: 22px 18px; }
+      .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ============================================================
+         🟢 BARRA DE NAVEGACIÓN
+         Debe ser igual en todas las páginas.
+         ============================================================ -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html" class="active">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <!-- 🔴 NO TOCAR: botón del menú en celular -->
+      <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           🟢 ENCABEZADO DE LA PÁGINA
+           Cambia el título, el subtítulo y el texto del recuadro rosa.
+           ============================================================ -->
+      <section class="page-head">
+        <div>
+          <h2 class="page-title">Accidentes: <span>golpes, caídas y heridas</span></h2>
+          <p class="page-subtitle">
+            Los pequeños accidentes son frecuentes mientras el bebé explora y aprende a moverse. Toca una tarjeta para saber cómo actuar en casa y cuándo acudir al médico.
+          </p>
+        </div>
+        <div class="alarm-box">
+          <p>¿El golpe fue fuerte, perdió el conocimiento o sangra mucho?</p>
+          <a href="emergencias.html" class="btn-alarma">Ir a Emergencias</a>
+        </div>
+      </section>
+
+      <!-- 🔴 NO TOCAR: buscador (puedes cambiar solo el placeholder) -->
+      <div class="buscador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="buscador" placeholder="Buscar un accidente (ej. caída, raspón)…" aria-label="Buscar un accidente">
+      </div>
+
+      <!-- ============================================================
+           🟡 LISTA DE ACCIDENTES FRECUENTES
+           Cada bloque <article> es una tarjeta. Puedes:
+           - editar sus textos (🟢),
+           - copiar un bloque completo para agregar otro accidente,
+           - borrar un bloque completo para quitarlo.
+           No cambies los nombres de las clases (class="...") ni
+           quites <details> o <summary>.
+           ============================================================ -->
+      <section class="grid-tarjetas" id="lista">
+
+        <!-- ╔═══ INICIO TARJETA: Caídas leves y chichones ═══╗ -->
+        <article class="tarjeta c-naranja">
+          <details>
+            <summary>
+              <!-- 🟢 IMAGEN PEQUEÑA: cambia src. El emoji se muestra si no hay imagen -->
+              <div class="icono" aria-hidden="true">🤕<img src="img/accidentes/caida.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <!-- 🟢 TÍTULO Y RESUMEN -->
+                <h3 class="titulo">Caídas leves y chichones</h3>
+                <p class="resumen">Golpes desde baja altura o al aprender a gatear y caminar.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <!-- 🟢 CONTENIDO: edita, agrega o borra los <li> -->
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Mantén la calma y consuela al bebé en tus brazos.</li>
+                <li>Revisa si tiene chichón, raspón o dolor al mover alguna extremidad.</li>
+                <li>Si hay chichón, aplica una compresa fría envuelta en un paño limpio durante 10 minutos.</li>
+                <li>Obsérvalo con atención durante las siguientes 24 horas (ánimo, apetito y sueño).</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Poner hielo directamente sobre la piel.</li>
+                <li>Sacudirlo o moverlo bruscamente.</li>
+                <li>Darle analgésicos sin indicación del pediatra.</li>
+              </ul>
+              <p class="alerta"><strong>Pasa a Emergencias (123)</strong> si cayó desde altura, perdió el conocimiento, vomita, está muy somnoliento o llora sin consuelo.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Raspones y cortadas superficiales ═══╗ -->
+        <article class="tarjeta c-rosa">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🩹<img src="img/accidentes/raspon.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Raspones y cortes leves</h3>
+                <p class="resumen">Lesiones superficiales en rodillas, manos o rostro.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Lávate las manos o ponte los guantes desechables de tu kit.</li>
+                <li>Si sangra un poco, presiona suavemente con una gasa estéril limpia durante unos minutos.</li>
+                <li>Lava la zona con abundante agua limpia y jabón suave.</li>
+                <li>Seca con toques suaves usando gasa y cubre con una curita si roza con la ropa.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Aplicar alcohol, yodo o remedios caseros directamente en la herida.</li>
+                <li>Usar algodón (deja fibras pegadas).</li>
+                <li>Dejar curitas sueltas al alcance del bebé (riesgo de atragantamiento).</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si el sangrado no para tras 10 minutos de presión, la herida es profunda o presenta enrojecimiento y calor días después.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Golpes en la boca o encías ═══╗ -->
+        <article class="tarjeta c-rojo">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">👄<img src="img/accidentes/boca.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Golpes en boca o encías</h3>
+                <p class="resumen">Pequeños sangrados en labios, lengua o dientes de leche.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Limpia suavemente la sangre con una gasa humedecida en agua fría.</li>
+                <li>Presiona suavemente el labio o encía con la gasa húmeda durante 5 a 10 minutos.</li>
+                <li>Ofrece alimentos fríos o blandos ese día para aliviar molestias.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Intentar reimplantar un diente de leche que se haya salido.</li>
+                <li>Dar alimentos calientes, duros o ácidos mientras esté inflamado.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al odontopediatra o médico</strong> si un diente quedó flojo, hundido, roto o si el sangrado no cede.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Machucones en dedos ═══╗ -->
+        <article class="tarjeta c-azul">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🚪<img src="img/accidentes/dedos.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Machucones en dedos</h3>
+                <p class="resumen">Atrapamiento leve con puertas, cajones o juguetes.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Sumerge la mano en agua fresca o aplica una compresa fría envuelta en tela por 10 minutos.</li>
+                <li>Mantén la mano ligeramente elevada para reducir la inflamación.</li>
+                <li>Observa si el bebé mueve el dedo con normalidad una vez que se calme.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Perforar la uña en casa si se pone morada.</li>
+                <li>Vendar el dedo apretado.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si el dedo está deformado, muy inflamado, no lo mueve o la uña se levantó.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Picaduras de insectos ═══╗ -->
+        <article class="tarjeta c-teal">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🦟<img src="img/accidentes/picadura.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Picaduras de insectos</h3>
+                <p class="resumen">Mosquitos, hormigas o abejas sin reacción grave.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Si hay aguijón visible, retíralo raspando suavemente con el borde de una tarjeta limpia.</li>
+                <li>Lava la zona con agua y jabón suave.</li>
+                <li>Aplica un paño frío húmedo por 10 minutos para calmar la picazón e inflamación.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Apretar el aguijón con pinzas (puede liberar más veneno).</li>
+                <li>Aplicar cremas con corticoides o antihistamínicos sin receta médica.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123 de inmediato</strong> si notas hinchazón en labios o cara, ronchas por todo el cuerpo o dificultad para respirar.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Rasguños o mordeduras de mascotas ═══╗ -->
+        <article class="tarjeta c-morado">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🐾<img src="img/accidentes/mascota.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Mordeduras o rasguños</h3>
+                <p class="resumen">Contacto accidental con perros, gatos u otros animales.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Separa al bebé del animal de forma segura.</li>
+                <li>Lava la herida bajo el chorro de agua y jabón durante al menos 5 minutos.</li>
+                <li>Presiona con una gasa limpia si hay sangrado y cubre la zona.</li>
+                <li>Verifica el estado de vacunación del animal si es conocido.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Ignorar mordeduras pequeñas (tienen alto riesgo de infección).</li>
+                <li>Cerrar la herida con cinta adhesiva apretada.</li>
+              </ul>
+              <p class="alerta"><strong>Consulta siempre al médico</strong> ante cualquier mordedura de animal o rasguño profundo para valorar limpieza y vacunas.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Quemaduras leves por roce o sol ═══╗ -->
+        <article class="tarjeta c-naranja">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">☀️<img src="img/accidentes/quemadura-leve.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Quemaduras leves</h3>
+                <p class="resumen">Enrojecimiento superficial por contacto breve o exposición solar.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Retira al bebé de la fuente de calor o del sol.</li>
+                <li>Refresca la piel con agua corriente fresca (no helada) durante 10 a 20 minutos.</li>
+                <li>Mantenlo hidratado ofreciendo leche materna, fórmula o líquidos según su edad.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Aplicar hielo, mantequilla, aceite, pasta dental o café.</li>
+                <li>Reventar ampollas si llegaran a formarse.</li>
+              </ul>
+              <p class="alerta"><strong>Ve a Emergencias</strong> si hay ampollas, piel blanca o muy oscura, si es en cara, manos o genitales, o si el bebé es menor de 1 año.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+        <!-- ╔═══ INICIO TARJETA: Objeto en nariz u oído ═══╗ -->
+        <article class="tarjeta c-azul">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">👃<img src="img/accidentes/objeto-nariz.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Objeto en nariz u oído</h3>
+                <p class="resumen">Piezas pequeñas o semillas introducidas mientras respira bien.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol>
+                <li>Mantén la calma y tranquiliza al bebé para que respire por la boca.</li>
+                <li>Identifica qué tipo de objeto pudo haberse introducido.</li>
+                <li>Acude a valoración médica para que lo retiren con instrumentos adecuados.</li>
+              </ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar">
+                <li>Introducir pinzas, dedos o hisopos (puedes empujarlo más profundo).</li>
+                <li>Echar gotas o agua en el oído o nariz.</li>
+              </ul>
+              <p class="alerta"><strong>Llama al 123 de inmediato</strong> si el objeto es una pila de botón, un imán, si sangra mucho o tiene dificultad para respirar.</p>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN TARJETA ═══╝ -->
+
+
+        <!-- ============================================================
+             🟢 PLANTILLA PARA AGREGAR UN ACCIDENTE NUEVO
+             Para activarla: borra "INICIO PLANTILLA" y "FIN PLANTILLA"
+             (las dos marcas de comentario). Luego cambia color, texto e imagen.
+             ============================================================ -->
+
+        <!-- INICIO PLANTILLA
+        <article class="tarjeta c-teal">
+          <details>
+            <summary>
+              <div class="icono" aria-hidden="true">🩹<img src="img/accidentes/nuevo.png" alt="" onerror="this.remove()"></div>
+              <div>
+                <h3 class="titulo">Nombre del accidente</h3>
+                <p class="resumen">Descripción corta.</p>
+              </div>
+              <svg class="flecha" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="detalle">
+              <h4>Qué hacer</h4>
+              <ol><li>…</li></ol>
+              <h4 class="evitar-t">Qué evitar</h4>
+              <ul class="evitar"><li>…</li></ul>
+              <p class="alerta"><strong>Consulta al médico</strong> si …</p>
+            </div>
+          </details>
+        </article>
+        FIN PLANTILLA -->
+
+      </section>
+
+      <p class="sin-resultados" id="sinResultados">No encontramos ese accidente. Prueba con otra palabra.</p>
+
+      <!-- ============================================================
+           🟢 CHECKLIST INTERACTIVO DE PREVENCIÓN EN EL HOGAR
+           Puedes editar los textos dentro de los <span> sin tocar
+           los id="chk-..." de cada <input>.
+           ============================================================ -->
+      <section class="prevencion-box" aria-label="Checklist de prevención en casa">
+        <div class="prevencion-header">
+          <div>
+            <h3>🏠 Checklist: Hogar seguro para tu bebé</h3>
+            <p>Marca las medidas que ya tienes listas en casa (se guardan automáticamente).</p>
+          </div>
+          <span class="contador-check" id="contadorCheck">0 de 6 completadas</span>
+        </div>
+
+        <div class="checklist-grid">
+          <label class="check-item">
+            <input type="checkbox" id="chk-1">
+            <span>Enchufes eléctricos cubiertos con tapas de seguridad.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-2">
+            <span>Productos de limpieza, medicamentos y pilas fuera de su alcance o bajo llave.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-3">
+            <span>Sin objetos pequeños (monedas, botones, globos) en el suelo o mesas bajas.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-4">
+            <span>Esquinas filosas protegidas y muebles pesados anclados a la pared.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-5">
+            <span>Cuna con colchón firme, sin almohadas, peluches ni cobijas sueltas.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-6">
+            <span>Supervisión constante en bañera, cama y cambiador (siempre una mano encima).</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 🟢 AVISO FINAL: puedes cambiar el texto -->
+      <p class="aviso">
+        Baby SOS es una herramienta educativa de orientación y no reemplaza la atención médica profesional.<br>
+        En caso de emergencia grave, llama de inmediato al 123.
+      </p>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       🔴 NO TOCAR: JAVASCRIPT (menú, buscador, tarjetas y checklist)
+       ============================================================ -->
+  <script>
+    /* Menú en celular */
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    /* Buscador de accidentes */
+    const buscador = document.getElementById('buscador');
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    const sinResultados = document.getElementById('sinResultados');
+
+    const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    buscador.addEventListener('input', () => {
+      const q = normalizar(buscador.value.trim());
+      let visibles = 0;
+      tarjetas.forEach(t => {
+        const coincide = normalizar(t.textContent).includes(q);
+        t.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+      sinResultados.style.display = visibles === 0 ? 'block' : 'none';
+    });
+
+    /* Abrir una tarjeta a la vez */
+    const detalles = document.querySelectorAll('.tarjeta details');
+    detalles.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) detalles.forEach(o => { if (o !== d) o.open = false; });
+      });
+    });
+
+    /* Checklist interactivo guardado en localStorage */
+    const checkboxes = document.querySelectorAll('.checklist-grid input[type="checkbox"]');
+    const contadorCheck = document.getElementById('contadorCheck');
+
+    function actualizarChecklist() {
+      const estadoGuardado = {};
+      let marcados = 0;
+
+      checkboxes.forEach(chk => {
+        const label = chk.closest('.check-item');
+        if (chk.checked) {
+          label.classList.add('completado');
+          marcados++;
+        } else {
+          label.classList.remove('completado');
+        }
+        estadoGuardado[chk.id] = chk.checked;
+      });
+
+      contadorCheck.textContent = `${marcados} de ${checkboxes.length} completadas`;
+      localStorage.setItem('babySOS_prevencion', JSON.stringify(estadoGuardado));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const guardado = JSON.parse(localStorage.getItem('babySOS_prevencion') || '{}');
+      checkboxes.forEach(chk => {
+        if (guardado[chk.id]) chk.checked = true;
+        chk.addEventListener('change', actualizarChecklist);
+      });
+      actualizarChecklist();
+    });
+  </script>
+
+</body>
+</html>

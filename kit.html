@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi kit - Baby SOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  GUÍA DE EDICIÓN  (kit.html)                                     ║
+  ║                                                                  ║
+  ║  🟢 EDITABLE     Cambia textos, imágenes y enlaces con           ║
+  ║                  tranquilidad.                                   ║
+  ║  🟡 CON CUIDADO  Puedes cambiar valores (colores, tamaños) pero  ║
+  ║                  no borres nombres de clases ni etiquetas.       ║
+  ║  🔴 NO TOCAR     Estructura y JavaScript. Si lo cambias, la      ║
+  ║                  página puede dejar de funcionar.                ║
+  ║                                                                  ║
+  ║  IMÁGENES: crea una carpeta "img" junto a este archivo.          ║
+  ║  Ejemplo: img/kit/termometro.png. Si la imagen no existe, la     ║
+  ║  página muestra un emoji en su lugar (no se ve rota).            ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <style>
+    /* ================================================================
+       🟢 COLORES DE LA PÁGINA — cambia aquí los colores principales
+       ================================================================ */
+    :root {
+      --azul: #3182ce;
+      --azul-logo: #3498db;
+      --rosa: #ff5376;
+      --verde-menu: #63c2be;
+      --texto: #334155;
+      --texto-suave: #718096;
+
+      --c-teal: #e6f7f5;
+      --c-rosa: #fde8ed;
+      --c-naranja: #fff5e6;
+      --c-rojo: #ffebeb;
+      --c-morado: #f0eafc;
+      --c-azul: #e8f1fb;
+    }
+
+    /* ================================================================
+       🟡 ESTILOS BASE — puedes ajustar tamaños y espacios
+       ================================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; width: 100%; flex: 1; }
+
+    /* ---------- Barra de navegación ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--azul-logo); }
+    .brand-text h1 span { color: var(--rosa); }
+    .brand-text p { font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid var(--verde-menu); padding-bottom: 4px; }
+
+    .icon-btn { background: none; border: none; cursor: pointer; color: #4a5568; display: flex; align-items: center; justify-content: center; }
+    .menu-btn { display: none; }
+
+    /* ---------- Encabezado de la página ---------- */
+    .page-head { margin: 24px 0 28px; }
+    .page-title { font-size: 3rem; font-weight: 900; line-height: 1.1; color: var(--azul); margin-bottom: 10px; }
+    .page-title span { color: var(--rosa); }
+    .page-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; max-width: 640px; }
+
+    /* ---------- Cómo se usa (3 pasos) ---------- */
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+    .paso {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; border: 2px solid #e3eef6; border-radius: 20px; padding: 16px 18px;
+    }
+    .paso-num {
+      flex: none; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--azul); color: #fff; font-weight: 900; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .paso p { font-size: 0.92rem; font-weight: 700; color: #2d3748; line-height: 1.35; }
+
+    .seccion-titulo { font-size: 1.5rem; font-weight: 900; color: #2b6cb0; margin-bottom: 16px; }
+
+    /* ---------- Elementos del kit ---------- */
+    .grid-kit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+
+    .item { border-radius: 20px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .item:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transform: translateY(-3px); }
+
+    .c-teal { background: var(--c-teal); }
+    .c-rosa { background: var(--c-rosa); }
+    .c-naranja { background: var(--c-naranja); }
+    .c-rojo { background: var(--c-rojo); }
+    .c-morado { background: var(--c-morado); }
+    .c-azul { background: var(--c-azul); }
+
+    /* Zona de imagen (muestra el emoji si no hay imagen) */
+    .media {
+      position: relative; aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.6rem; background: rgba(255, 255, 255, 0.6);
+    }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+
+    .item-body { padding: 16px 18px 6px; }
+    .titulo { font-size: 1.1rem; font-weight: 800; color: #1a202c; margin-bottom: 4px; }
+    .resumen { font-size: 0.88rem; color: #4a5568; font-weight: 600; line-height: 1.4; }
+
+    .item details { padding: 4px 18px 16px; }
+    .item summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.92rem; font-weight: 800; color: #2b73b6; padding: 10px 0;
+    }
+    .item summary::-webkit-details-marker { display: none; }
+    .flecha { transition: transform 0.25s; }
+    details[open] .flecha { transform: rotate(180deg); }
+
+    .detalle h4 { font-size: 0.9rem; font-weight: 900; margin: 8px 0 6px; color: #2b6cb0; }
+    .detalle h4.evitar-t { color: #c53030; }
+    .detalle ol, .detalle ul { padding-left: 20px; }
+    .detalle li { font-size: 0.88rem; font-weight: 600; line-height: 1.45; margin-bottom: 5px; color: #2d3748; }
+    .detalle ul.evitar { list-style: none; padding-left: 0; }
+    .detalle ul.evitar li { padding-left: 24px; position: relative; }
+    .detalle ul.evitar li::before { content: "✕"; position: absolute; left: 0; color: #e53e3e; font-weight: 900; }
+
+    .qr-link {
+      display: inline-block; margin-top: 8px; background: var(--azul); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 0.9rem; padding: 8px 20px; border-radius: 50px; transition: transform 0.2s;
+    }
+    .qr-link:hover { transform: translateY(-2px); }
+
+    .aviso { margin-top: 32px; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--texto-suave); line-height: 1.5; }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    /* ---------- Adaptación a celular y tablet ---------- */
+    @media (max-width: 1000px) { .grid-kit { grid-template-columns: repeat(2, 1fr); } }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+      .page-head { text-align: center; }
+      .page-subtitle { margin: 0 auto; }
+      .pasos { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-kit { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.3rem; }
+      .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ============================================================
+         🟢 BARRA DE NAVEGACIÓN
+         Puedes cambiar los textos y las rutas (href) de los enlaces.
+         Debe ser igual en todas las páginas.
+         ============================================================ -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="kit.html" class="active">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <!-- 🔴 NO TOCAR: botón del menú en celular -->
+      <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+
+      <!-- ============================================================
+           🟢 ENCABEZADO DE LA PÁGINA
+           Cambia el título y el subtítulo.
+           ============================================================ -->
+      <section class="page-head">
+        <h2 class="page-title">Mi kit: <span>conoce cada elemento</span></h2>
+        <p class="page-subtitle">
+          Baby SOS reúne en un solo kit lo básico para orientarte ante una emergencia con tu bebé. Toca cada elemento para ver para qué sirve y cómo usarlo.
+        </p>
+      </section>
+
+      <!-- ============================================================
+           🟢 CÓMO SE USA EL KIT (3 pasos)
+           Puedes cambiar el texto de cada paso. Si agregas o quitas
+           pasos, copia o borra un bloque completo con class="paso".
+           ============================================================ -->
+      <section class="pasos" aria-label="Cómo se usa el kit">
+        <div class="paso">
+          <span class="paso-num">1</span>
+          <p>Identifica el tipo de emergencia.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">2</span>
+          <p>Consulta la tarjeta o la guía que corresponde.</p>
+        </div>
+        <div class="paso">
+          <span class="paso-num">3</span>
+          <p>Llama al 123 y sigue las indicaciones mientras llega la ayuda.</p>
+        </div>
+      </section>
+
+      <h2 class="seccion-titulo">¿Qué contiene el kit?</h2>
+
+      <!-- ============================================================
+           🟡 ELEMENTOS DEL KIT
+           Cada bloque <article> es un elemento. Puedes:
+           - editar sus textos (🟢),
+           - copiar un bloque completo para agregar otro elemento,
+           - borrar un bloque completo para quitarlo.
+           No cambies los nombres de las clases (class="...") ni quites
+           <details> o <summary>.
+           Al final de la lista hay una PLANTILLA lista para copiar.
+           ============================================================ -->
+      <section class="grid-kit">
+
+        <!-- ╔═══ INICIO ELEMENTO: Guía de primeros auxilios ═══╗ -->
+        <article class="item c-teal">
+          <!-- 🟢 IMAGEN: cambia src (y alt). Si no existe, se muestra el emoji -->
+          <div class="media">📘<img src="img/.guia.png" alt="Guía de primeros auxilios" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <!-- 🟢 NOMBRE Y DESCRIPCIÓN -->
+            <h3 class="titulo">Guía de primeros auxilios</h3>
+            <p class="resumen">Manual pequeño con instrucciones sencillas y visuales para situaciones frecuentes como atragantamiento, quemaduras, caídas, fiebre y heridas.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlo <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <!-- 🟢 CONTENIDO: edita, agrega o borra los <li> -->
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Busca en el índice la situación que se está presentando.</li>
+                <li>Lee los pasos de "qué hacer" y también "qué evitar".</li>
+                <li>Si es una emergencia, llama al 123 antes o al mismo tiempo que sigues la guía.</li>
+              </ol>
+              <h4 class="evitar-t">Recuerda</h4>
+              <ul class="evitar">
+                <li>La guía no reemplaza la atención médica profesional.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Tarjetas de emergencia ═══╗ -->
+        <article class="item c-rosa">
+          <div class="media">🪪<img src="img/kit/tarjetas.png" alt="Tarjetas de emergencia" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Tarjetas de emergencia</h3>
+            <p class="resumen">Tarjetas individuales con instrucciones rápidas de qué hacer y qué evitar en cada situación.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlas <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Identifica la emergencia y toma la tarjeta que corresponde.</li>
+                <li>Pide a otra persona que llame al 123 mientras tú sigues las instrucciones.</li>
+                <li>Guarda la tarjeta de nuevo en el kit al terminar.</li>
+              </ol>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Termómetro digital ═══╗ -->
+        <article class="item c-naranja">
+          <div class="media">🌡️<img src="img/kit/termometro.png" alt="Termómetro digital" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Termómetro digital</h3>
+            <p class="resumen">Para realizar un control básico de la temperatura del bebé.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlo <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Límpialo antes y después de usarlo.</li>
+                <li>Colócalo como indican las instrucciones del fabricante y espera la señal sonora.</li>
+                <li>Anota la hora y el valor. Una temperatura de 38 °C o más es fiebre.</li>
+              </ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar">
+                <li>Retirarlo antes de que suene.</li>
+                <li>Dejar al bebé solo mientras se mide la temperatura.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Guantes desechables ═══╗ -->
+        <article class="item c-azul">
+          <div class="media">🧤<img src="img/kit/guantes.png" alt="Guantes desechables" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Guantes desechables</h3>
+            <p class="resumen">Protegen al cuidador durante la atención de algunas situaciones.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlos <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Lávate las manos si es posible antes de ponértelos.</li>
+                <li>Póntelos antes de atender una herida o un sangrado.</li>
+                <li>Al terminar, quítatelos sin tocar la parte de afuera, deséchalos y lávate las manos.</li>
+              </ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar">
+                <li>Reutilizarlos.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Gasas estériles ═══╗ -->
+        <article class="item c-morado">
+          <div class="media">🧻<img src="img/kit/gasas.png" alt="Gasas estériles" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Gasas estériles</h3>
+            <p class="resumen">Para el manejo inicial de heridas o pequeños sangrados.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlas <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Abre el empaque justo antes de usarla.</li>
+                <li>Sin tocar la parte que va sobre la herida, presiona directamente sobre el sangrado.</li>
+                <li>Si se empapa, coloca otra encima sin retirar la primera.</li>
+              </ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar">
+                <li>Reutilizar una gasa o usar una con el empaque abierto.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Curitas o apósitos ═══╗ -->
+        <article class="item c-rojo">
+          <div class="media">🩹<img src="img/kit/curitas.png" alt="Curitas o apósitos" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Curitas o apósitos</h3>
+            <p class="resumen">Para cubrir lesiones superficiales.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlos <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Limpia la zona y sécala suavemente.</li>
+                <li>Coloca el apósito sin apretar y sin tocar la parte que queda sobre la herida.</li>
+                <li>Cámbialo si se moja o se ensucia.</li>
+              </ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar">
+                <li>Dejar curitas al alcance del bebé: son una pieza pequeña y podrían atragantarlo.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+        <!-- ╔═══ INICIO ELEMENTO: Toallitas antisépticas ═══╗ -->
+        <article class="item c-teal">
+          <div class="media">🧴<img src="img/kit/toallitas.png" alt="Toallitas antisépticas" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Toallitas antisépticas</h3>
+            <p class="resumen">Para limpiar elementos o la piel alrededor de una lesión, según corresponda.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlas <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol>
+                <li>Úsalas para limpiar objetos (como el termómetro) o la piel que rodea la lesión.</li>
+                <li>Limpia desde el centro hacia afuera y desecha la toallita después de usarla.</li>
+              </ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar">
+                <li>Aplicarlas dentro de una herida abierta o cerca de los ojos.</li>
+                <li>Usarlas sobre la piel del bebé si no estás seguro de que sean adecuadas para su edad.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <!-- ╚═══ FIN ELEMENTO ═══╝ -->
+
+
+        <!-- ============================================================
+             🟢 PLANTILLA PARA AGREGAR UN ELEMENTO NUEVO
+             La plantilla está justo abajo, "apagada" dentro de un comentario.
+             Para activarla: borra la línea que dice "INICIO PLANTILLA" y la
+             línea que dice "FIN PLANTILLA" (las dos marcas de comentario).
+             Luego cambia el color (c-teal, c-rosa, c-naranja, c-rojo,
+             c-morado o c-azul), los textos y la imagen.
+             ============================================================ -->
+
+        <!-- INICIO PLANTILLA
+        <article class="item c-teal">
+          <div class="media">🎁<img src="img/kit/nuevo.png" alt="Nombre del elemento" loading="lazy" onerror="this.remove()"></div>
+          <div class="item-body">
+            <h3 class="titulo">Nombre del elemento</h3>
+            <p class="resumen">Para qué sirve.</p>
+          </div>
+          <details>
+            <summary>Cómo usarlo <svg class="flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+            <div class="detalle">
+              <h4>Pasos</h4>
+              <ol><li>…</li></ol>
+              <h4 class="evitar-t">Evita</h4>
+              <ul class="evitar"><li>…</li></ul>
+            </div>
+          </details>
+        </article>
+        FIN PLANTILLA -->
+
+      </section>
+
+      <!-- 🟢 AVISO FINAL: puedes cambiar el texto -->
+      <p class="aviso">
+        Baby SOS es una herramienta educativa de orientación y no reemplaza la atención médica profesional.<br>
+        En una emergencia, llama al 123.
+      </p>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       🔴 NO TOCAR: JAVASCRIPT (menú y tarjetas)
+       ============================================================ -->
+  <script>
+    /* Menú en celular */
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    /* Abrir un elemento a la vez */
+    const detalles = document.querySelectorAll('.item details');
+    detalles.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) detalles.forEach(o => { if (o !== d) o.open = false; });
+      });
+    });
+  </script>
+
+</body>
+</html>

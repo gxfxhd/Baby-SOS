@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby SOS - Pequeños cuidados, grandes vidas</title>
+  <meta name="description" content="Guía interactiva de primeros auxilios y cuidado infantil para padres y cuidadores.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23fde8ed'/%3E%3Cpath d='M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z' fill='%23ff5376'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  
+
+  <style>
+    /* ================================================================
+        COLORES DE LA PÁGINA
+       ================================================================ */
+    :root {
+      --azul: #3182ce;
+      --azul-logo: #3498db;
+      --rosa: #ff5376;
+      --verde-menu: #63c2be;
+      --texto: #334155;
+      --texto-suave: #5a6778;   /* gris con mejor contraste para textos pequeños */
+    }
+
+    /* ================================================================
+       ESTILOS BASE
+       ================================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+      background-color: #f6fbfe;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 220, 220, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(255, 240, 200, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(220, 245, 235, 0.5) 0%, transparent 50%);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      max-width: 1200px; margin: 0 auto; padding: 20px 24px;
+      width: 100%; flex: 1; display: flex; flex-direction: column;
+    }
+
+    /* ---------- Barra de navegación ---------- */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; position: relative; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo svg { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--azul-logo); }
+    .brand-text h1 span { color: var(--rosa); }
+    .brand-text p { font-size: 0.75rem; color: var(--texto-suave); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-weight: 700; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #2b73b6; }
+    .nav-links a.active { border-bottom: 3px solid var(--verde-menu); padding-bottom: 4px; }
+
+    .nav-acciones { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: none; border: none; cursor: pointer; color: #4a5568; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; padding: 6px;
+    }
+    .menu-btn { display: none; }
+
+    /* ---------- Sección principal (hero) ---------- */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; margin: 30px 0 40px 0; position: relative; }
+    .hero-content { max-width: 500px; }
+    .hero-title { font-size: 3.2rem; font-weight: 900; line-height: 1.15; margin-bottom: 16px; color: var(--azul); }
+    .hero-title span { color: var(--rosa); display: block; }
+    .hero-subtitle { font-size: 1.1rem; color: #4a5568; font-weight: 700; line-height: 1.4; margin-bottom: 28px; }
+
+    .hero-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn-comenzar {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--rosa); color: #fff; font-size: 1.1rem; font-weight: 800;
+      padding: 12px 32px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(255, 83, 118, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-comenzar:hover { background-color: #e04465; transform: translateY(-2px); }
+
+    .btn-secundario {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--rosa); border: 2px solid var(--rosa);
+      font-size: 1.1rem; font-weight: 800; padding: 10px 26px; border-radius: 50px; text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-secundario:hover { background-color: #fff0f3; transform: translateY(-2px); }
+
+    
+
+    /*  Foto del bebé: círculo. Para esquinas redondeadas cambia 50% por 32px */
+    .hero-foto {
+      width: 100%; max-width: 350px; aspect-ratio: 1 / 1; height: auto;
+      object-fit: cover;          /* recorta sin deformar */
+      object-position: center top;    /* si el bebé queda cortado, prueba "center top" */
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .illustration-placeholder { width: 100%; max-width: 350px; height: auto; }
+    .oculto { display: none; }
+
+    /* ---------- Tarjetas ---------- */
+    .grid-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: auto; padding-top: 20px; }
+
+    .card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 24px 16px; border-radius: 20px; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); }
+
+    .card-icon { width: 50px; height: 50px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+    .card-title { font-size: 1.05rem; font-weight: 800; color: #1a202c; margin-bottom: 6px; }
+    .card-desc { font-size: 0.8rem; color: var(--texto-suave); font-weight: 600; line-height: 1.3; }
+
+    .card-kit { background-color: #e6f7f5; }
+    .card-sintomas { background-color: #fde8ed; }
+    .card-accidentes { background-color: #fff5e6; }
+    .card-emergencias { background-color: #ffebeb; }
+    .card-quiz { background-color: #f0eafc; }
+  
+
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    /* ---------- Adaptación a celular y tablet ---------- */
+    @media (max-width: 900px) {
+      .menu-btn { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 20;
+        flex-direction: column; align-items: flex-start; gap: 16px;
+        background: #fff; padding: 20px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links.abierto { display: flex; }
+
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { margin: 0 auto; }
+      .hero-botones { justify-content: center; }
+
+      /* El globo de texto pasa arriba de la foto para no tapar la cara */
+      .hero-illustration { flex-direction: column; }
+      .speech-bubble { position: relative; top: auto; right: auto; margin-bottom: 14px; }
+
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+      .flotante { display: flex; }
+      .app-container { padding-bottom: 90px; }
+    }
+
+    @media (max-width: 500px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.3rem; }
+      .brand-text p { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ============================================================
+          BARRA DE NAVEGACIÓN
+         Puedes cambiar textos y rutas (href). Debe ser igual en todas
+         las páginas.
+         ============================================================ -->
+    <header class="navbar">
+      <a href="index.html" class="brand-logo">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="45" fill="#fde8ed"/>
+          <path d="M50 30 C30 10, 10 35, 50 75 C90 35, 70 10, 50 30 Z" fill="#ff5376"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Baby <span>SOS</span></h1>
+          <p>Pequeños cuidados, grandes vidas</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="menu">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="kit.html">Mi kit</a></li>
+          <li><a href="sintomas.html">Síntomas</a></li>
+          <li><a href="accidentes.html">Accidentes</a></li>
+          <li><a href="emergencias.html">Emergencias</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+
+      <!--  NO TOCAR: lupa (lleva al buscador de Síntomas) y botón del menú en celular -->
+      <div class="nav-acciones">
+        <a href="sintomas.html#buscador" class="icon-btn" aria-label="Buscar síntomas">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+        <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================================
+           SECCIÓN PRINCIPAL (HERO)
+           ============================================================ -->
+      <section class="hero">
+        <!--  TEXTOS Y BOTONES -->
+        <div class="hero-content">
+          <h2 class="hero-title">
+            Tu aliado en <span>cada momento</span>
+          </h2>
+          <p class="hero-subtitle">
+            Guía interactiva de primeros auxilios y cuidado infantil para padres y cuidadores.
+          </p>
+          <div class="hero-botones">
+            <a href="comenzar.html" class="btn-comenzar" id="btnComenzar">Comenzar &rarr;</a>
+            <a href="emergencias.html" class="btn-secundario">Emergencias</a>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <!--  TEXTO DEL GLOBO -->
+          <div class="speech-bubble">
+           
+          </div>
+
+          <!-- ============================================================
+                FOTO DEL BEBÉ
+               Archivo: img/bebe.jpg  → 800 x 800 px (cuadrada), JPG o WebP,
+               menos de 150 KB. Cambia el src si tu archivo tiene otro
+               nombre, y escribe en "alt" una descripción de la foto.
+               Si el archivo no existe, se muestra la ilustración de abajo.
+               ============================================================ -->
+          <img class="hero-foto" src="img/bebe.png" width="700" height="700"
+               alt="Bebé sonriendo"
+               onerror="this.classList.add('oculto'); document.getElementById('heroSvg').classList.remove('oculto');">
+
+          <!--  Ilustración de respaldo (solo se ve si no hay foto) -->
+          <svg id="heroSvg" class="illustration-placeholder oculto" viewBox="0 0 300 240" fill="none" aria-hidden="true">
+            <ellipse cx="150" cy="200" rx="120" ry="20" fill="#e2f1f8" />
+            <circle cx="180" cy="110" r="45" fill="#fbd38d" />
+            <circle cx="130" cy="130" r="25" fill="#dd6b20" />
+            <circle cx="160" cy="100" r="5" fill="#2d3748" />
+            <path d="M165 115 Q 170 120 175 115" stroke="#2d3748" stroke-width="2" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           TARJETAS DE SECCIONES
+           Puedes cambiar títulos, descripciones y enlaces. No cambies
+           los nombres de las clases (class="...").
+           ============================================================ -->
+      <section class="grid-cards">
+        <a href="kit.html" class="card card-kit">
+          <div class="card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2c7a7b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Mi kit</h3>
+          <p class="card-desc">Conoce y aprende a usar cada elemento.</p>
+        </a>
+
+        <a href="sintomas.html" class="card card-sintomas">
+          <div class="card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 class="card-title">Síntomas</h3>
+          <p class="card-desc">Identifica qué le pasa a tu bebé.</p>
+        </a>
+
+        <a href="accidentes.html" class="card card-accidentes">
+          <div class="card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#dd6b20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="card-title">Accidentes</h3>
+          <p class="card-desc">Caídas, golpes y heridas.</p>
+        </a>
+
+        <a href="emergencias.html" class="card card-emergencias">
+          <div class="card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Emergencias</h3>
+          <p class="card-desc">Actúa rápido. Puede salvar vidas.</p>
+        </a>
+
+        <a href="quiz.html" class="card card-quiz">
+          <div class="card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#805ad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04Z"></path>
+              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04Z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Quiz</h3>
+          <p class="card-desc">Pon a prueba tus conocimientos.</p>
+        </a>
+      </section>
+    </main>
+  </div>
+
+ 
+
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const menu = document.getElementById('menu');
+
+    btnMenu.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+    });
+  </script>
+
+</body>
+</html>
